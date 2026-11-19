@@ -1,17 +1,26 @@
 {
   "enabled": true,
-  "cooldownMs": 60000,
+  "cooldownMs": 30000,
   "fallbackMode": "cycle",
   "fallbackModels": [
-    { "providerID": "omniroute", "modelID": "combo-code-heavy" },
-    { "providerID": "omniroute", "modelID": "combo-free-overflow" },
-    { "providerID": "omniroute", "modelID": "combo-fast-chat" }
+    {
+      "providerID": "omniroute",
+      "modelID": "combo-code-heavy"
+    },
+    {
+      "providerID": "omniroute",
+      "modelID": "combo-free-overflow"
+    },
+    {
+      "providerID": "omniroute",
+      "modelID": "combo-fast-chat"
+    }
   ],
   "retryPolicy": {
-    "maxRetries": 3,
+    "maxRetries": 2,
     "strategy": "exponential",
     "baseDelayMs": 2000,
-    "maxDelayMs": 30000,
+    "maxDelayMs": 8000,
     "jitterEnabled": true
   },
   "circuitBreaker": {

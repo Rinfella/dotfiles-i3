@@ -171,8 +171,13 @@ alias oc='opencode'                                                # Default Ope
 alias ocp='opencode -m omniroute/combo-reason-architect'          # Reason & Architecture Planner
 alias ocf='opencode -m omniroute/combo-fast-chat'                  # Fast & Responsive Chat
 alias oco='opencode -m omniroute/combo-free-overflow'              # Free Multi-Provider Overflow
-alias omni-status='systemctl --user status omniroute'              # OmniRoute gateway status
-alias omni-restart='systemctl --user restart omniroute'            # Restart OmniRoute gateway
-alias omni-logs='journalctl --user -u omniroute -n 50 -f'          # Follow OmniRoute logs
+
+# OmniRoute Gateway Controls
+alias or-status='systemctl --user status omniroute --no-pager'     # OmniRoute daemon status
+alias or-restart='systemctl --user restart omniroute && echo "✔ OmniRoute reloaded"' # Restart OmniRoute gateway
+alias or-logs='journalctl --user -u omniroute -n 50 -f'            # Follow OmniRoute live logs
+alias or-health='curl -s http://127.0.0.1:20128/api/health | jq .' # Check local gateway health
+alias or-providers='curl -s -H "Authorization: Bearer sk-452e2a2a6207984d-6bebb2-6a6a0d10" http://127.0.0.1:20128/api/providers | jq .' # List connected providers
+alias or-doctor='~/.local/bin/or-doctor'                            # Deep OmniRoute health & diagnostic probe
 
 

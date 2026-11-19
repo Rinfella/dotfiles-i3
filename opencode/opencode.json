@@ -70,7 +70,7 @@
                     }
                 },
                 "agy/claude-sonnet-4-6": {
-                    "name": "Claude Sonnet 4.6 (AGY Dual Account Pool)",
+                    "name": "Claude Sonnet 4.6 (AGY Paid)",
                     "limit": {
                         "context": 200000,
                         "output": 8192
@@ -78,7 +78,7 @@
                     "reasoning": true
                 },
                 "agy/claude-opus-4-6-thinking": {
-                    "name": "Claude Opus 4.6 Thinking (AGY Dual Account Pool)",
+                    "name": "Claude Opus 4.6 Thinking (AGY Paid)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
@@ -86,7 +86,7 @@
                     "reasoning": true
                 },
                 "agy/gemini-3.8-flash-high": {
-                    "name": "Gemini 3.8 Flash High (AGY 1M Context)",
+                    "name": "Gemini 3.8 Flash High (AGY 1M Context - Paid Primary)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
@@ -145,10 +145,10 @@
                     "reasoning": true
                 },
                 "mistral/codestral-latest": {
-                    "name": "Codestral Latest (Mistral 256k - 947ms)",
+                    "name": "Codestral Latest (Mistral Standalone)",
                     "limit": {
-                        "context": 256000,
-                        "output": 8192
+                        "context": 262144,
+                        "output": 16384
                     }
                 },
                 "free-ai/qwen-coder": {
@@ -265,12 +265,11 @@
                     }
                 },
                 "kiro/qwen3-coder-next": {
-                    "name": "Qwen 3 Coder Next (Kiro - Quota resets 1st)",
+                    "name": "Qwen 3 Coder Next (Kiro Standalone)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "kiro/deepseek-3.2": {
                     "name": "DeepSeek 3.2 (Kiro - Quota resets 1st)",
@@ -302,12 +301,11 @@
                     }
                 },
                 "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
-                    "name": "Nemotron 3.5 Super VL 120B (NVIDIA NIM)",
+                    "name": "Nemotron 3.5 Super VL 120B (NVIDIA Standalone)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "fastrouter/deepseek/deepseek-v4.1-flash": {
                     "name": "DeepSeek V4.1 Flash (FastRouter Ultrafast)",
@@ -497,10 +495,10 @@
                     "reasoning": true
                 },
                 "dahl/MiniMaxAI/MiniMax-M2.7": {
-                    "name": "MiniMax M2.7 (Dahl - 1025ms)",
+                    "name": "MiniMax M2.7 (Dahl Standalone)",
                     "limit": {
-                        "context": 131072,
-                        "output": 8192
+                        "context": 262144,
+                        "output": 16384
                     },
                     "reasoning": true
                 },
@@ -532,6 +530,13 @@
                         "output": 8192
                     },
                     "reasoning": true
+                },
+                "ollama-cloud/deepseek-v4-flash": {
+                    "name": "DeepSeek v4 Flash (Ollama Cloud Standalone)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
                 }
             }
         }
@@ -539,18 +544,11 @@
     "model": "omniroute/combo-code-heavy",
     "small_model": "omniroute/combo-fast-chat",
     "plugin": [
-        "/home/rf/.config/ai/ponytail.mjs",
+        "/home/rf/.config/opencode/plugins/ponytail/.opencode/plugins/ponytail.mjs",
         "@azumag/opencode-rate-limit-fallback"
     ],
     "instructions": [
-        "~/.config/opencode/kb/global/rules/00-global-directives.md",
-        "~/.config/opencode/kb/global/rules/01-tall-stack.md",
-        "~/.config/opencode/kb/global/rules/02-infrastructure.md",
-        "~/.config/opencode/kb/global/rules/03-cicd.md",
-        "~/.config/opencode/kb/global/rules/04-python-fastapi.md",
-        "~/.config/opencode/kb/global/rules/05-modern-frontend.md",
-        "~/.config/opencode/kb/global/rules/06-dos-and-donts.md",
-        "~/.config/opencode/kb/global/rules/07-git-workflow.md"
+        "~/.config/ai/AGENTS.md"
     ],
     "autoupdate": false,
     "lsp": {
@@ -580,21 +578,25 @@
     },
     "compaction": {
         "auto": true,
-        "prune": true,
-        "reserved": 10000
+        "prune": false,
+        "reserved": 20000
     },
     "mcp": {
         "sequential-thinking": {
             "type": "local",
             "command": [
-                "mcp-server-sequential-thinking"
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-sequential-thinking"
             ],
             "enabled": true
         },
         "github": {
             "type": "local",
             "command": [
-                "mcp-server-github"
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-github"
             ],
             "enabled": true,
             "environment": {
@@ -604,10 +606,10 @@
         "omniroute": {
             "type": "local",
             "command": [
-                "omniroute",
+                "/home/rf/.local/share/mise/shims/omniroute",
                 "--mcp"
             ],
-            "enabled": true,
+            "enabled": false,
             "environment": {
                 "OMNIROUTE_API_KEY": "{env:OMNIROUTE_API_KEY}",
                 "OMNIROUTE_BASE_URL": "http://127.0.0.1:20128"
@@ -636,6 +638,22 @@
             "environment": {
                 "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}"
             }
+        },
+        "yerd": {
+            "type": "local",
+            "command": [
+                "yerd",
+                "mcp"
+            ],
+            "enabled": true
+        },
+        "tabularis": {
+            "type": "local",
+            "command": [
+                "/usr/bin/tabularis",
+                "--mcp"
+            ],
+            "enabled": true
         }
     },
     "command": {
@@ -798,20 +816,49 @@
             "template": "Lookup official up-to-date documentation and code patterns for $ARGUMENTS using Context7 and Firecrawl.",
             "description": "Search framework and library documentation",
             "agent": "docs"
+        },
+        "providers": {
+            "template": "Audit live upstream AI provider health, quota availability, and latency across all 23 connected providers.",
+            "description": "Check live AI provider status & latency",
+            "agent": "devops"
+        },
+        "db-schema": {
+            "template": "Inspect database schema, table definitions, columns, and indexes using Tabularis MCP for .",
+            "description": "Inspect database schema via Tabularis",
+            "agent": "db"
+        },
+        "clean-git": {
+            "template": "Inspect git status, clean untracked scratch files, and auto-format Python (black) and PHP (php-cs-fixer) code before staging.",
+            "description": "Clean workspace and auto-format code",
+            "agent": "coder"
+        },
+        "multitask": {
+            "template": "Decompose the task in  into concurrent parallel subagents (explore, db, plan, coder, test, review) following ~/.config/opencode/commands/multitask.md.",
+            "description": "Decompose task across parallel subagents",
+            "agent": "plan"
         }
     },
     "agent": {
-        "debug": {
-            "description": "Debug application errors. Reads logs, analyzes stack traces, finds root cause.",
-            "mode": "subagent",
+        "coder": {
+            "description": "Primary coding specialist for implementing features, writing modular logic, and applying clean patterns.",
+            "mode": "primary",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
                 "bash": "allow"
             }
         },
-        "deep-debugger": {
-            "description": "Deep architectural debugging, complex concurrency, and root-cause analysis for stubborn bugs.",
+        "plan": {
+            "description": "Architectural design, system modeling, requirement decomposition, and interface specs. No code execution.",
+            "mode": "primary",
+            "model": "omniroute/combo-reason-architect",
+            "permission": {
+                "edit": "deny",
+                "bash": "deny"
+            }
+        },
+        "debug": {
+            "description": "Deep root-cause analysis, reading stack traces, diagnosing async/concurrency bugs, and memory leaks.",
             "mode": "subagent",
             "model": "omniroute/combo-reason-architect",
             "permission": {
@@ -820,7 +867,7 @@
             }
         },
         "explore": {
-            "description": "Fast repository exploration, file pattern discovery, and symbol navigation with zero paid quota.",
+            "description": "High-speed codebase reconnaissance, symbol search, and file structure mapping using zero paid quota.",
             "mode": "subagent",
             "model": "omniroute/combo-free-overflow",
             "permission": {
@@ -828,35 +875,44 @@
                 "bash": "allow"
             }
         },
-        "test": {
-            "description": "Write and run tests. Creates test cases, runs suite, reports failures.",
+        "review": {
+            "description": "Audits staged git diffs and commits for security vulnerabilities, logic flaws, and performance regressions.",
             "mode": "subagent",
-            "model": "omniroute/mistral/codestral-latest",
+            "model": "omniroute/combo-reason-architect",
+            "permission": {
+                "edit": "deny",
+                "bash": "deny"
+            }
+        },
+        "test": {
+            "description": "Test suite authoring, running assertions, and reporting coverage with failover resilience.",
+            "mode": "subagent",
+            "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
                 "bash": "allow"
             }
         },
-        "code-reviewer": {
-            "description": "Reviews code for best practices, security, and potential issues.",
+        "fast-patch": {
+            "description": "Sub-second atomic edits, typos, docstring fixes, and one-liner corrections via ultra-fast flash model.",
             "mode": "subagent",
-            "model": "omniroute/combo-reason-architect",
+            "model": "omniroute/agy/gemini-3.5-flash-lite",
             "permission": {
-                "edit": "deny",
-                "bash": "deny"
+                "edit": "allow",
+                "bash": "allow"
             }
         },
-        "plan": {
-            "description": "Architecture and planning. Analyzes requirements, designs solutions, produces spec. No code execution.",
-            "mode": "primary",
-            "model": "omniroute/combo-reason-architect",
+        "db": {
+            "description": "Database architecture, migrations, schema audits, and query inspection via Tabularis MCP.",
+            "mode": "subagent",
+            "model": "omniroute/combo-code-heavy",
             "permission": {
-                "edit": "deny",
-                "bash": "deny"
+                "edit": "allow",
+                "bash": "allow"
             }
         },
         "devops": {
-            "description": "DevOps and system administration. Diagnoses systemd, Docker, journalctl, network ports, and package updates.",
+            "description": "Systemd service diagnostics, container lifecycle, journalctl log inspection, and port auditing.",
             "mode": "subagent",
             "model": "omniroute/combo-fast-chat",
             "permission": {
@@ -865,30 +921,12 @@
             }
         },
         "docs": {
-            "description": "Documentation, changelogs, docstrings, and README drafting using fast free models.",
+            "description": "Drafts production READMEs, API specifications, and changelogs using fast zero-cost models.",
             "mode": "subagent",
             "model": "omniroute/combo-fast-chat",
             "permission": {
                 "edit": "allow",
                 "bash": "deny"
-            }
-        },
-        "fastapi": {
-            "description": "Python FastAPI specialist. Designs Pydantic v2 schemas, async APIRouters, dependency injection, and pytest suites.",
-            "mode": "subagent",
-            "model": "omniroute/combo-code-heavy",
-            "permission": {
-                "edit": "allow",
-                "bash": "allow"
-            }
-        },
-        "refactor": {
-            "description": "Code refactoring and simplification adhering to Ponytail guidelines (YAGNI, standard library first, removing bloat).",
-            "mode": "subagent",
-            "model": "omniroute/combo-code-heavy",
-            "permission": {
-                "edit": "allow",
-                "bash": "allow"
             }
         }
     },
@@ -926,6 +964,16 @@
             ],
             "extensions": [
                 ".php"
+            ]
+        },
+        "black": {
+            "command": [
+                "/usr/bin/black",
+                "-q",
+                ""
+            ],
+            "extensions": [
+                ".py"
             ]
         }
     }

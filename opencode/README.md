@@ -1,115 +1,105 @@
-# `~/.config/opencode` — OpenCode Config Root
+# `~/.config/opencode` — OpenCode Configuration Root
 
-Thin config. Central hub at `~/.config/ai/`.
+Thin client configuration for OpenCode. Connected to OmniRoute local gateway on `http://127.0.0.1:20128/v1` and centralized AI Hub at `~/.config/ai/`.
 
-## Directory Layout
+---
+
+## 1. Directory Layout
 
 ```
 ~/.config/opencode/
-├── opencode.json            # Main config: model, plugins, MCP, commands, agents, permissions
+├── opencode.json            # Main config: model providers, MCP, subagents, formatters, permissions
 ├── opencode-notifier.json   # Notifier plugin settings
-├── rate-limit-fallback.json # Rate limit fallback config
-├── package.json             # npm deps for local plugins
-├── plugins/                 # OpenCode-specific plugins
-│   ├── ponytail/            # Ponytail plugin (lazy coding mode)
-│   └── superpowers.js → ~/.config/ai/superpowers/.opencode/plugins/superpowers.js
-├── skills → ~/.config/ai/skills/          # SYMLINK — 35 global skills
-├── superpowers → ~/.config/ai/superpowers/ # SYMLINK — 14 process skills
-├── kb → ~/.config/ai/kb/                 # SYMLINK — shared KB
-├── memory → ~/.config/ai/config/memory/  # SYMLINK — shared memory
-├── .opencode/memory/       # Plugin runtime data
-├── commands/               # Slash command .md files
-└── tui.json                # TUI theme config
+├── rate-limit-fallback.json # Rate-limit failover policy (cycle mode, 8s max delay)
+├── package.json             # Local plugin dependencies
+├── plugins/                 # Active OpenCode plugins
+│   ├── ponytail/            # Ponytail plugin (hooks into ~/.config/ai/AGENTS.md)
+│   └── superpowers.js       # Process skills framework
+├── skills/ → ~/.config/ai/skills/          # SYMLINK — 35 global domain skills
+├── superpowers/ → ~/.config/ai/superpowers/ # SYMLINK — 14 process skills
+├── commands/                # Slash command .md files (/multitask, /providers, /db-schema, etc.)
+└── tui.json                 # TUI theme config (Catppuccin, mouse: true, attention alerts)
 ```
 
-## Installed Plugins
+---
 
-| Plugin | Source | Purpose |
-|--------|--------|---------|
-| `@mumme-it/opencode-caveman` | npm | Ultra-terse communication mode |
-| `ponytail` | local (`plugins/ponytail`) | YAGNI-first lazy dev mode |
-| `superpowers` | symlink → ai/superpowers | Skills framework, 14 process skills |
-| `opencode-agent-memory` | npm | Persistent memory blocks |
-| `cc-safety-net` | npm | Blocks destructive git/filesystem commands |
-| `@azumag/opencode-rate-limit-fallback` | npm | Auto-switch models on rate limit |
-| `@mohak34/opencode-notifier` | npm | Desktop notifications |
+## 2. Active MCP Servers
 
-## MCP Servers
+All MCP servers are configured in `opencode.json` using robust execution paths (`npx -y` or absolute system paths) to eliminate `-32000 Connection closed` handshake errors:
 
-All defined in `opencode.json`. Lazy loading via `enabled: false`.
+| Server | Status | Transport Command | Purpose & Environment |
+| :--- | :---: | :--- | :--- |
+| **`tabularis`** | **Enabled** | `/usr/bin/tabularis --mcp` | Safe visual database management, schema inspection, and query plans |
+| **`yerd`** | **Enabled** | `yerd mcp` | Local PHP, web server, and development service orchestration |
+| **`context7`** | **Enabled** | `npx -y @upstash/context7-mcp` | Real-time framework and library documentation lookup (`CONTEXT7_API_KEY`) |
+| **`firecrawl`** | **Enabled** | `npx -y firecrawl-mcp` | Deep web crawling, documentation extraction, and search (`FIRECRAWL_API_KEY`) |
+| **`sequential-thinking`** | **Enabled** | `npx -y @modelcontextprotocol/server-sequential-thinking` | Multi-step reasoning scratchpad for thorny refactoring tasks |
+| **`github`** | **Enabled** | `npx -y @modelcontextprotocol/server-github` | Pull Requests, issues, and commit inspection (`GITHUB_TOKEN`) |
+| **`omniroute`** | **Disabled** | `/home/rf/.local/share/mise/shims/omniroute --mcp` | Disabled to eliminate prompt token overhead (~10k tokens/turn); OmniRoute serves all models via HTTP backend (`http://127.0.0.1:20128/v1`) |
 
-| Server | State | Command |
-|--------|-------|---------|
-| omniroute | enabled | `omniroute --mcp` (stdio transport to local router :20128) |
-| context7 | enabled | `npx @upstash/context7-mcp` (library docs lookup via `CONTEXT7_API_KEY`) |
-| firecrawl | enabled | `npx firecrawl-mcp` (deep web search & scraping via `FIRECRAWL_API_KEY`) |
-| sequential-thinking | enabled | `npx @modelcontextprotocol/server-sequential-thinking` |
-| github | enabled | `npx @modelcontextprotocol/server-github` — uses `GITHUB_TOKEN` |
-| filesystem | disabled | `npx @modelcontextprotocol/server-filesystem` |
-| playwright | disabled | `npx @playwright/mcp@latest` |
-| fetch | disabled | `uvx mcp-server-fetch` |
-| memory | disabled | `npx @modelcontextprotocol/server-memory` |
-| brave-search | disabled | `npx @anthropic/mcp-brave-search` |
-| puppeteer | disabled | `npx @puppeteer/mcp` — duplicates playwright |
+---
 
-Project MCPs (DB, local services) go in project `opencode.json` — never load globally.
+## 3. Specialized Subagent Suite (Parallel Multitasking)
 
-## LSP Servers
+Configured for parallel workload distribution. When handling complex features, the orchestrator spawns subagents concurrently:
 
-| Server | Extensions | Notes |
-|--------|-----------|-------|
-| laravel-lsp | `.php`, `.blade.php` | Absolute path to composer global bin; requires `composer global require laravel/lsp` |
+| Subagent | Mode | Assigned Model Tier | Permissions | Primary Function |
+| :--- | :---: | :--- | :--- | :--- |
+| **`@coder`** | **Primary** | `omniroute/combo-code-heavy` | `edit: allow`<br>`bash: allow` | Main development agent: implements features, writes clean logic, and resolves tickets. |
+| **`@plan`** | **Primary** | `omniroute/combo-reason-architect` | `edit: deny`<br>`bash: deny` | Read-only architecture planner: designs modular roadmaps and specifications without touching code. |
+| **`@debug`** | Subagent | `omniroute/combo-reason-architect` | `edit: allow`<br>`bash: allow` | Deep root-cause debugger: analyzes stack traces, async race conditions, and memory leaks. |
+| **`@explore`** | Subagent | `omniroute/combo-free-overflow` | `edit: deny`<br>`bash: allow` | Fast repo reconnaissance: greps symbols, maps dependencies, and searches files with **zero paid quota**. |
+| **`@review`** | Subagent | `omniroute/combo-reason-architect` | `edit: deny`<br>`bash: deny` | Strict security and quality reviewer: audits staged git diffs for regressions and vulnerabilities. |
+| **`@test`** | Subagent | `omniroute/combo-code-heavy` | `edit: allow`<br>`bash: allow` | Test engineer: writes isolated unit tests and runs assertions with automatic fallback resilience. |
+| **`@fast-patch`** | Subagent | `omniroute/agy/gemini-3.5-flash-lite` | `edit: allow`<br>`bash: allow` | Sub-second flash editor: handles minor typos, docstrings, and one-liner corrections instantaneously. |
+| **`@db`** | Subagent | `omniroute/combo-code-heavy` | `edit: allow`<br>`bash: allow` | Database specialist: inspects schemas via Tabularis MCP, drafts migrations, and verifies indexes. |
+| **`@devops`** | Subagent | `omniroute/combo-fast-chat` | `edit: allow`<br>`bash: allow` | System administrator: diagnoses systemd services, container status, journalctl logs, and ports. |
+| **`@docs`** | Subagent | `omniroute/combo-fast-chat` | `edit: allow`<br>`bash: deny` | Technical writer: drafts production READMEs, changelogs, and API documentation using fast free models. |
 
-Install:
-```bash
-composer global require laravel/lsp
-```
+---
 
-Restart opencode after changing `opencode.json` — config loads once at startup.
+## 4. Slash Commands
 
-## Custom Agents
+Custom commands registered in `~/.config/opencode/commands/` and autocompleted in the OpenCode TUI:
 
-| Agent | Mode | Model | Use |
-|-------|------|-------|-----|
-| `@deep-debugger` | subagent | `omniroute/combo-reason-architect` | Deep architectural debugging & root-cause analysis |
-| `@explore` | subagent | `omniroute/combo-free-overflow` | Fast zero-cost repo exploration & file search (read-only) |
-| `@test` | subagent | `omniroute/mistral/codestral-latest` | Write and execute tests |
-| `@code-reviewer` | subagent | `omniroute/combo-reason-architect` | Strict architectural & security review (read-only) |
-| `@plan` | primary | `omniroute/combo-reason-architect` | Architecture planning & step-by-step roadmaps (read-only) |
-| `@devops` | subagent | `omniroute/combo-fast-chat` | System administration, Docker, systemd, journalctl |
-| `@docs` | subagent | `omniroute/combo-fast-chat` | Documentation, changelogs, docstrings, README drafting |
-| `@fastapi` | subagent | `omniroute/combo-code-heavy` | Python FastAPI & Pydantic v2 specialist |
+### Quality of Life & Diagnostics
+- **`/skills`**: Displays all centralized AI agent skills (`~/.config/ai/skills/`) and guides on which skill best handles the current task.
+- **`/multitask <task>`**: Decomposes large tasks across concurrent subagents (`explore` + `db` + `plan` $\rightarrow$ `coder` + `test` $\rightarrow$ `review`).
+- **`/providers`**: Queries OmniRoute to show live status, health, and latency across all 23 connected AI providers.
+- **`/db-schema [table]`**: Uses Tabularis MCP to describe table schemas, column types, foreign keys, and indexes in markdown.
+- **`/clean-git`**: Cleans workspace scratch files and runs automatic formatters before staging atomic commits.
 
-## Slash Commands
+### Workflow & Ponytail Senior Dev
+- **`/refactor-ponytail`**: Evaluates code against Ponytail lazy senior dev principles (YAGNI, stdlib first, delete boilerplate, single runnable check).
+- **`/git-pr`**: Inspects `git diff` against `main` and drafts a production-ready Pull Request title and description.
+- **`/commit`**: Proposes an atomic Conventional Commit message based on staged changes.
+- **`/web-docs <library>`**: Retrieves official, up-to-date documentation via Context7 and Firecrawl before implementing code.
 
-### Analysis, Docs & Web: `/audit`, `/explore`, `/deep-debug`, `/docs`, `/web-docs`
-### Workflow & Quality: `/refactor-ponytail`, `/git-pr`, `/commit`, `/review`
-### Laravel/Filament: `/filament`, `/seed`, `/debug`, `/audit-db`, `/test`, `/make-migration`, `/make-service`, `/make-observer`, `/make-policy`, `/make-job`
-### System (Arch): `/sys-update`, `/sys-service`, `/sys-packages`, `/sys-logs`, `/sys-stats`
+### Framework & DevOps Helpers
+- **Laravel / TALL**: `/filament`, `/seed`, `/debug`, `/audit-db`, `/test`, `/make-migration`, `/make-service`, `/make-policy`
+- **System (Arch Linux)**: `/sys-update`, `/sys-service`, `/sys-packages`, `/sys-logs`, `/sys-stats`
 
-## Permission Safety
+---
 
-```
-bash:  sudo* → ask, rm -rf /* → deny, git push --force* → ask
-       php artisan migrate:fresh* → deny
-read:  *.env → deny
-edit:  **/.env, **/config/*.key → deny
-```
+## 5. Code Formatters
 
-## Model
+Configured in `opencode.json` to auto-format files on save:
+- **Python (`.py`)**: `/usr/bin/black -q $FILE` (PEP 8 compliant formatting)
+- **PHP (`.php`)**: `vendor/bin/php-cs-fixer fix $FILE`
 
-- Primary: `omniroute/combo-code-heavy` (local proxy router)
-- Small: `omniroute/combo-fast-chat` (fast low-latency router)
-- Free Fallbacks: OpenRouter Free Auto, Mistral Codestral, Gemma 4, Nemotron 3
-- Quarantined: AWS Bedrock models (manual selection only)
-- Theme: Catppuccin
-- Rate-limit fallback: auto-cycle via circuit breaker
+---
 
-## Shared via Central Hub
+## 6. Global Instructions & Guidelines
 
-| Symlink | Target | Shares |
-|---------|--------|--------|
-| `kb/` | `~/.config/ai/kb/` | Global rules + domain skills |
-| `skills/` | `~/.config/ai/skills/` | 35 global skills |
-| `superpowers/` | `~/.config/ai/superpowers/` | 14 process skills |
-| `memory/` | `~/.config/ai/config/memory/` | Persona/human/project memory |
+OpenCode references **`~/.config/ai/AGENTS.md`** as its single canonical instruction file:
+- **Ponytail Lazy Senior Dev Mode**: The best code is the code never written. YAGNI first, stdlib first, minimal diffs.
+- **Trust Boundaries**: Strict validation, safe backups before editing, non-destructive database migrations.
+- **Clean Checks**: Exactly ONE runnable assert self-check left behind per non-trivial logic change.
+
+---
+
+## 7. Storage Maintenance
+
+OpenCode stores sessions and message parts in `~/.local/share/opencode/opencode.db`:
+- **Current Size**: ~854 MB (Compact, defragmented).
+- **Maintenance**: Periodically run `sqlite3 ~/.local/share/opencode/opencode.db "PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA optimize;"` to reclaim fragmented freelist pages.

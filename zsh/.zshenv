@@ -37,6 +37,10 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 # Composer global
 export PATH="$HOME/bin:$HOME/.config/composer/vendor/bin:$PATH"
 
+# Yerd PHP shims (php, composer, etc.)
+export PATH="/home/rf/.local/share/yerd/bin:$PATH"
+export PHPRC="/home/rf/.local/share/yerd/php-cli.ini"
+
 # late.sh 
 export PATH="/home/rf/.local/bin:$PATH"
 
