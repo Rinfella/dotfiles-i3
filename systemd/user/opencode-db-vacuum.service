@@ -1,0 +1,6 @@
+[Unit]
+Description=OpenCode SQLite Database WAL Checkpoint & Vacuum
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'db="${XDG_DATA_HOME:-$HOME/.local/share}/opencode/opencode.db"; if [ -f "$db" ]; then exec /usr/bin/sqlite3 -cmd ".timeout 5000" "$db" "PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA optimize;"; fi'

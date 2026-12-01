@@ -1,24 +1,12 @@
-# systemd
+# Systemd User Units (`~/.config/systemd/user`)
 
-User-level systemd service units enabled by `mise run systemd`.
+User-level services and timers symlinked from `~/.config/doti3/systemd/` via `mise dot apply` and enabled via `mise run systemd`.
 
-## Prerequisites
-- `systemd` (user session)
-
-## Units (`systemd/user/`)
-- `easyeffects.service` — Runs EasyEffects audio daemon in the background
-- `omniroute.service` — Local AI gateway & proxy server
-
-## Management
-```bash
-# Sync and enable all user units
-mise run systemd
-
-# Check status of user services
-systemctl --user status easyeffects
-systemctl --user status omniroute
-
-# View live service logs
-journalctl --user -u omniroute -f
-journalctl --user -u easyeffects -f
-```
+## Units
+- `omniroute.service` — OmniRoute AI proxy daemon (`%h/.omniroute`, `%h/.local/share/mise/shims/omniroute`).
+- `omniroute-backup-prune.service` + `.timer` — Daily (`04:00`) OmniRoute SQLite backup pruning.
+- `opencode-db-vacuum.service` + `.timer` — Weekly (`Sun 03:30`, `Persistent=true`) OpenCode SQLite WAL checkpoint, `VACUUM`, and `PRAGMA optimize`.
+- `easyeffects.service` — EasyEffects PipeWire audio service (`--gapplication-service`).
+- `clipmenud.service` — Clipboard daemon (`RestrictAddressFamilies=AF_UNIX`, `After=graphical-session.target`).
+- `tmux.service` — Detached tmux session (`Restart=on-failure`, saves via `tmux-resurrect` on stop).
+- `yerd.service` — Yerd local PHP/web development service.

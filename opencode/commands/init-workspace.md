@@ -21,17 +21,18 @@ This command sets up the project with:
 ```bash
 #!/usr/bin/zsh
 
-KB_SOURCE="$HOME/.config/opencode/kb"
-TARGET_KB=".ai"
+SKILLS_SOURCE="$HOME/.config/opencode/skills"
+TARGET_AI=".ai"
 AGENTS="opencode gemini codex"
 
 echo "🚀 Initializing AI Workspace..."
 
-# 1. Setup Shared Knowledge Base
-if [ ! -d "$TARGET_KB" ]; then
-    echo "📦 Copying knowledge base..."
-    cp -r "$KB_SOURCE/project/*" "$TARGET_KB/"
-    echo "✅ Knowledge base initialized at .ai/"
+# 1. Setup Shared AI Directory
+if [ ! -d "$TARGET_AI" ]; then
+    echo "📦 Creating .ai/ workspace directory..."
+    mkdir -p "$TARGET_AI/context" "$TARGET_AI/rules"
+    ln -s "$SKILLS_SOURCE" "$TARGET_AI/skills"
+    echo "✅ AI workspace initialized at .ai/"
 else
     echo "⚠️ .ai/ already exists. Skipping."
 fi

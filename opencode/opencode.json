@@ -14,16 +14,14 @@
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "combo-reason-architect": {
                     "name": "OmniRoute (Reason & Architect Priority - Multi-Provider)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "combo-fast-chat": {
                     "name": "OmniRoute (Fast Chat Round-Robin - 100% Free)",
@@ -44,16 +42,14 @@
                     "limit": {
                         "context": 262144,
                         "output": 16384
-                    },
-                    "reasoning": true
+                    }
                 },
                 "auto/best-reasoning": {
                     "name": "OmniRoute (Best Reasoning Auto)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "auto/best-fast": {
                     "name": "OmniRoute (Best Fast Auto)",
@@ -74,32 +70,28 @@
                     "limit": {
                         "context": 200000,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "agy/claude-opus-4-6-thinking": {
                     "name": "Claude Opus 4.6 Thinking (AGY Paid)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "agy/gemini-3.8-flash-high": {
                     "name": "Gemini 3.8 Flash High (AGY 1M Context - Paid Primary)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "agy/gemini-3.8-flash-medium": {
                     "name": "Gemini 3.8 Flash Medium (AGY 1M Context)",
                     "limit": {
                         "context": 1048576,
                         "output": 65536
-                    },
-                    "reasoning": true
+                    }
                 },
                 "agy/gemini-3.8-flash-low": {
                     "name": "Gemini 3.8 Flash Low (AGY 1M Context)",
@@ -141,8 +133,7 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "mistral/codestral-latest": {
                     "name": "Codestral Latest (Mistral Standalone)",
@@ -156,8 +147,7 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "free-ai/qwen7b": {
                     "name": "Qwen 3.6 35B (Free-AI Fast)",
@@ -178,16 +168,14 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "free-ai/qwen3-coder": {
                     "name": "Qwen 3 Coder (Free-AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "ollama-cloud/gemma4:31b": {
                     "name": "Gemma 4 31B (Ollama Cloud)",
@@ -201,16 +189,14 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "ollama-cloud/nemotron-3-super": {
                     "name": "Nemotron 3 Super (Ollama Cloud)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "openrouter/openrouter/free": {
                     "name": "OpenRouter Free Auto",
@@ -224,16 +210,14 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "openrouter/nvidia/nemotron-3.5-lightning:free": {
                     "name": "Nemotron 3.5 Lightning (OpenRouter Free)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "openrouter/dots-studio/dots-3-note-preview:free": {
                     "name": "Dots 3 Note Preview (OpenRouter Free)",
@@ -254,8 +238,7 @@
                     "limit": {
                         "context": 200000,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "kiro/claude-haiku-4.5": {
                     "name": "Claude Haiku 4.5 (Kiro - Quota resets 1st)",
@@ -283,8 +266,7 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "kiro/minimax-m2.1": {
                     "name": "MiniMax M2.1 (Kiro - Quota resets 1st)",
@@ -312,8 +294,7 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "fastrouter/fastrouter/auto": {
                     "name": "FastRouter Auto Free",
@@ -334,8 +315,7 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "tokenharbor/mimo-v2.6-flash:free": {
                     "name": "Xiaomi MiMo V2.6 Flash Free (TokenHarbor)",
@@ -356,16 +336,14 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "tokenreply/deepseek-v4.1-flash": {
                     "name": "DeepSeek V4.1 Flash (TokenReply)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "mnn-ai/gemini-3.1-flash-lite": {
                     "name": "Gemini 3.1 Flash Lite (MNN AI)",
@@ -386,24 +364,21 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "mnn-ai/nemotron-3.5-lightning": {
                     "name": "Nemotron 3.5 Lightning (MNN AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "aion/aion-labs/aion-3.0": {
                     "name": "Aion 3.0 (Aion Labs)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "aion/aion-labs/aion-3.0-mini": {
                     "name": "Aion 3.0 Mini (Aion Labs Fast)",
@@ -438,32 +413,28 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "llm7/gemini-3.8-flash-high": {
                     "name": "Gemini 3.8 Flash High (LLM7)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "void-ai/deepseek-v4.1-flash": {
                     "name": "DeepSeek V4.1 Flash (Void AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "void-ai/qwen3-coder-480b-a35b-instruct": {
                     "name": "Qwen 3 Coder 480B A35B (Void AI MoE)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "void-ai/sonar": {
                     "name": "Perplexity Sonar Web Search (Void AI)",
@@ -491,16 +462,14 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "dahl/MiniMaxAI/MiniMax-M2.7": {
                     "name": "MiniMax M2.7 (Dahl Standalone)",
                     "limit": {
                         "context": 262144,
                         "output": 16384
-                    },
-                    "reasoning": true
+                    }
                 },
                 "agnes/agnes-3.0-flash": {
                     "name": "Agnes 3.0 Flash (Agnes - 996ms)",
@@ -528,13 +497,117 @@
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    },
-                    "reasoning": true
+                    }
                 },
                 "ollama-cloud/deepseek-v4-flash": {
                     "name": "DeepSeek v4 Flash (Ollama Cloud Standalone)",
                     "limit": {
                         "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "codex-priority-combo": {
+                    "name": "OmniRoute (Codex Priority Routing Combo)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "weighted-balanced": {
+                    "name": "OmniRoute (Weighted Balanced Strategy)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "round-robin-fast": {
+                    "name": "OmniRoute (Round Robin Fast Distribution)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "agy/gemini-4-hydrogen-high": {
+                    "name": "Gemini 4 Hydrogen High (AGY 1M Context - Latest Flagship)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "agy/gemini-4-hydrogen-xhigh": {
+                    "name": "Gemini 4 Hydrogen X-High (AGY 1M Context - Max Reasoning)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "agy/gemini-4-hydrogen-medium": {
+                    "name": "Gemini 4 Hydrogen Medium (AGY 1M Context - Balanced)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "agy/gemini-4-hydrogen-low": {
+                    "name": "Gemini 4 Hydrogen Low (AGY 1M Context - Fast)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "fastrouter/google/gemini-4-hydrogen": {
+                    "name": "Gemini 4 Hydrogen (FastRouter)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "kilocode/google/gemini-4-hydrogen": {
+                    "name": "Gemini 4 Hydrogen (KiloCode)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "ollama-cloud/deepseek-v4.1-flash": {
+                    "name": "DeepSeek V4.1 Flash (Ollama Cloud Standalone)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "kilocode/deepseek/deepseek-v4.1-flash": {
+                    "name": "DeepSeek V4.1 Flash (KiloCode Free)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "kilocode/qwen/qwen4-max": {
+                    "name": "Qwen 4 Max (KiloCode Flagship)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "kilocode/qwen/qwen3-coder-next": {
+                    "name": "Qwen 3 Coder Next (KiloCode)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "kilocode/openai/gpt-5.5": {
+                    "name": "GPT-5.5 (KiloCode)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "bedrock/anthropic.claude-3-5-sonnet-20241022-v2:0": {
+                    "name": "Claude 3.5 Sonnet v2 (Bedrock AWS)",
+                    "limit": {
+                        "context": 200000,
                         "output": 8192
                     }
                 }
@@ -544,8 +617,7 @@
     "model": "omniroute/combo-code-heavy",
     "small_model": "omniroute/combo-fast-chat",
     "plugin": [
-        "/home/rf/.config/opencode/plugins/ponytail/.opencode/plugins/ponytail.mjs",
-        "@azumag/opencode-rate-limit-fallback"
+        "@azumag/opencode-rate-limit-fallback@2.1.0"
     ],
     "instructions": [
         "~/.config/ai/AGENTS.md"
@@ -589,7 +661,7 @@
                 "-y",
                 "@modelcontextprotocol/server-sequential-thinking"
             ],
-            "enabled": true
+            "enabled": false
         },
         "github": {
             "type": "local",
@@ -606,14 +678,11 @@
         "omniroute": {
             "type": "local",
             "command": [
-                "/home/rf/.local/share/mise/shims/omniroute",
-                "--mcp"
+                "sh",
+                "-c",
+                "exec node \"$(npm root -g)/omniroute/bin/mcp-server.mjs\""
             ],
-            "enabled": false,
-            "environment": {
-                "OMNIROUTE_API_KEY": "{env:OMNIROUTE_API_KEY}",
-                "OMNIROUTE_BASE_URL": "http://127.0.0.1:20128"
-            }
+            "enabled": false
         },
         "context7": {
             "type": "local",
@@ -658,87 +727,77 @@
     },
     "command": {
         "filament": {
-            "template": "Create a new Filament feature: Model, Migration, Resource, Tests. Reference ~/.config/opencode/kb/global/skills/make-filament-feature.md for detailed procedures. Follow rules in ~/.config/opencode/kb/global/rules/01-tall-stack.md",
+            "template": "Create a new Filament feature: Model, Migration, Resource, Tests. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel & Filament conventions.",
             "description": "Scaffold Filament resource",
             "agent": "build"
         },
         "seed": {
-            "template": "Generate Laravel Factories with realistic relational data using Faker. Reference ~/.config/opencode/kb/global/skills/generate-seeders.md for patterns.",
+            "template": "Generate Laravel Factories with realistic relational data using Faker. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for conventions.",
             "description": "Generate seed data",
             "agent": "build"
         },
         "debug": {
-            "template": "Debug application errors. Read storage/logs/laravel.log, analyze stack trace, propose fix. Reference ~/.config/opencode/kb/global/skills/debug-laravel.md for debugging workflow. Follow rules in ~/.config/opencode/kb/global/rules/01-tall-stack.md",
+            "template": "Debug application errors. Read storage/logs/laravel.log, analyze stack trace, propose fix. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel patterns.",
             "description": "Debug Laravel errors",
             "agent": "debug"
         },
-        "audit-db": {
-            "template": "Audit database schema for missing indexes, N+1 queries, normalization issues. Reference ~/.config/opencode/kb/global/skills/audit-db.md for audit checklist. Do NOT modify existing migrations.",
-            "description": "Audit database schema",
-            "agent": "build"
-        },
         "test": {
-            "template": "Run the full test suite with coverage. Reference ~/.config/opencode/kb/global/skills/run-tests.md for test procedures and ~/.config/opencode/kb/global/skills/write-tests.md for writing new tests. Show failures and suggest fixes.",
+            "template": "Run the full test suite with coverage, inspect any failures, and suggest minimal targeted fixes.",
             "description": "Run tests with coverage",
             "agent": "test"
         },
         "make-migration": {
-            "template": "Create a new Laravel migration. Reference ~/.config/opencode/kb/global/skills/make-migration.md for schema patterns. Follow database rules in ~/.config/opencode/kb/global/rules/01-tall-stack.md",
+            "template": "Create a new Laravel migration without modifying existing migrations. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for schema patterns.",
             "description": "Create migration",
             "agent": "build"
         },
         "make-service": {
-            "template": "Create a new Laravel Service class. Reference ~/.config/opencode/kb/global/skills/make-service.md for structure patterns.",
+            "template": "Create a new Laravel Service class following ~/.config/opencode/skills/laravel-assistant/SKILL.md.",
             "description": "Create service class",
             "agent": "build"
         },
         "make-observer": {
-            "template": "Create a new Eloquent Observer. Reference ~/.config/opencode/kb/global/skills/make-observer.md for conventions.",
+            "template": "Create a new Eloquent Observer following ~/.config/opencode/skills/laravel-assistant/SKILL.md.",
             "description": "Create observer",
             "agent": "build"
         },
         "make-policy": {
-            "template": "Create a Laravel Policy for authorization. Reference ~/.config/opencode/kb/global/skills/make-policy.md for policy patterns.",
+            "template": "Create a Laravel Policy for authorization following ~/.config/opencode/skills/laravel-assistant/SKILL.md.",
             "description": "Create policy",
             "agent": "build"
         },
         "make-job": {
-            "template": "Create a Laravel Job class (queued or synchronous). Reference ~/.config/opencode/kb/global/skills/make-job.md for job structure.",
+            "template": "Create a Laravel Job class (queued or synchronous) following ~/.config/opencode/skills/laravel-assistant/SKILL.md.",
             "description": "Create job",
             "agent": "build"
         },
         "sys-update": {
-            "template": "Update Arch Linux system packages using pacman/yay. Reference ~/.config/opencode/kb/global/skills/update-arch.md for update workflow. Check news first with pacman -Pn.",
+            "template": "Guide Arch Linux package update workflow using pacman/yay (never run sudo automatically; provide commands for user approval). Reference ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "Update Arch packages",
             "agent": "devops"
         },
         "sys-service": {
-            "template": "Manage systemd services. Reference ~/.config/opencode/kb/global/skills/systemd.md for service management patterns. Use systemctl for start/stop/enable/disable/status.",
+            "template": "Inspect or manage systemd services safely using systemctl. Reference ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "Manage services",
             "agent": "devops"
         },
         "sys-packages": {
-            "template": "Install or remove packages with pacman or yay (AUR). Reference ~/.config/opencode/kb/global/skills/pacman.md for package management patterns. Search first.",
+            "template": "Search, inspect, or prepare pacman/yay (AUR) package commands safely. Reference ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "Package management",
             "agent": "devops"
         },
         "sys-logs": {
-            "template": "Read system logs with journalctl. Reference ~/.config/opencode/kb/global/skills/journalctl.md for log analysis patterns. Show errors or specific service logs.",
+            "template": "Read and analyze system logs with journalctl. Reference ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "Read system logs",
             "agent": "devops"
         },
         "sys-stats": {
-            "template": "Check system resource usage: CPU, memory, disk, processes. Reference ~/.config/opencode/kb/global/skills/system-stats.md for diagnostics patterns. Use htop for interactive.",
+            "template": "Check system resource usage: CPU, memory, disk, processes. Reference ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "System stats",
             "agent": "devops"
         },
-        "init-workspace": {
-            "template": "Initialize AI workspace in current project: copy KB, create agent configs, set up stow symlinks, create .gitignore entries following ~/.config/opencode/commands/init-workspace.md",
-            "description": "Initialize AI workspace",
-            "agent": "build"
-        },
         "review": {
-            "template": "Review staged git diff or recent commits for logic bugs, security issues, performance regressions, and adherence to architecture conventions. Follow ~/.config/opencode/kb/global/rules/07-git-workflow.md.",
+            "template": "Review staged git diff or recent commits for logic bugs, security issues, performance regressions, and adherence to conventions. Follow ~/.config/opencode/skills/git-diff-reviewer/SKILL.md.",
             "description": "Review staged code changes",
             "agent": "code-reviewer"
         },
@@ -748,44 +807,24 @@
             "agent": "build"
         },
         "commit": {
-            "template": "Inspect staged changes with `git diff --cached` (or run git status if nothing is staged) and propose an atomic Conventional Commit message following ~/.config/opencode/kb/global/rules/07-git-workflow.md. Never auto-push.",
+            "template": "Inspect staged changes with `git diff --cached` (or run git status if nothing is staged) and propose an atomic Conventional Commit message following ~/.config/opencode/skills/git-diff-reviewer/SKILL.md. Never auto-push.",
             "description": "Generate conventional commit message",
             "agent": "build"
         },
         "fastapi": {
-            "template": "Scaffold or audit FastAPI routes, Pydantic v2 schemas, and dependency injection following ~/.config/opencode/kb/global/rules/04-python-fastapi.md.",
+            "template": "Scaffold or audit FastAPI routes, Pydantic v2 schemas, and dependency injection following ~/.config/opencode/skills/fastapi-python-dev/SKILL.md.",
             "description": "FastAPI router and schema helper",
             "agent": "fastapi"
         },
         "devops": {
-            "template": "Inspect and diagnose systemd services, container status, journalctl logs, or port bindings following ~/.config/opencode/kb/global/rules/02-infrastructure.md.",
+            "template": "Inspect and diagnose systemd services, container status, journalctl logs, or port bindings following ~/.config/opencode/skills/devops-helper/SKILL.md.",
             "description": "DevOps & infrastructure diagnostic",
             "agent": "devops"
         },
         "cleanup": {
-            "template": "Inspect git working tree for untracked scratch files, temporary logs, or unformatted code. Run linters or formatters (`php-cs-fixer`, `ruff`, etc.) and ensure strict adherence to ~/.config/opencode/kb/global/rules/07-git-workflow.md.",
+            "template": "Inspect git working tree for untracked scratch files, temporary logs, or unformatted code. Run linters or formatters (`php-cs-fixer`, `ruff`, etc.) following ~/.config/opencode/skills/git-diff-reviewer/SKILL.md.",
             "description": "Repository & workspace cleanup",
             "agent": "build"
-        },
-        "health": {
-            "template": "Audit OmniRoute upstream health status: run omniroute_get_health, check active connections across all 23 providers via omniroute_check_quota, and test live combo latency.",
-            "description": "Check AI provider health and status across all providers",
-            "agent": "devops"
-        },
-        "combos": {
-            "template": "List all active OmniRoute combos, their model chains, fallback sequences, and routing strategies using omniroute_list_combos.",
-            "description": "Inspect active OmniRoute model combos and fallbacks",
-            "agent": "devops"
-        },
-        "speed": {
-            "template": "Analyze live provider latency percentiles and pick the fastest available models using omniroute_pick_fastest_model.",
-            "description": "Rank fastest reliable providers from live telemetry",
-            "agent": "devops"
-        },
-        "audit-codebase": {
-            "template": "Audit the codebase in $ARGUMENTS (or current working directory if empty). Follow procedure in ~/.config/opencode/kb/global/skills/audit-codebase.md strictly. Intelligently detect the tech stack, read READMEs and business logic, map out architecture, and act as a strict critic on security vulnerabilities, flaws, and technical debt. Deliver an executive report with pros, cons, and prioritized fixes.",
-            "description": "Deep codebase & security audit",
-            "agent": "code-reviewer"
         },
         "explore": {
             "template": "Explore repository files, directory patterns, and symbol references for $ARGUMENTS using zero paid quota.",
@@ -801,41 +840,6 @@
             "template": "Draft, update, or audit documentation, docstrings, or README files for $ARGUMENTS adhering to project standards.",
             "description": "Write and update documentation",
             "agent": "docs"
-        },
-        "refactor-ponytail": {
-            "template": "Apply Ponytail lazy senior dev principles (YAGNI, stdlib first, delete boilerplate, boring over clever, single runnable assert check) to $ARGUMENTS.",
-            "description": "Ponytail lazy senior dev code simplification",
-            "agent": "refactor"
-        },
-        "git-pr": {
-            "template": "Inspect the git diff of current branch against main and generate a production-ready Pull Request title and description.",
-            "description": "Draft Pull Request description from git diff",
-            "agent": "docs"
-        },
-        "web-docs": {
-            "template": "Lookup official up-to-date documentation and code patterns for $ARGUMENTS using Context7 and Firecrawl.",
-            "description": "Search framework and library documentation",
-            "agent": "docs"
-        },
-        "providers": {
-            "template": "Audit live upstream AI provider health, quota availability, and latency across all 23 connected providers.",
-            "description": "Check live AI provider status & latency",
-            "agent": "devops"
-        },
-        "db-schema": {
-            "template": "Inspect database schema, table definitions, columns, and indexes using Tabularis MCP for .",
-            "description": "Inspect database schema via Tabularis",
-            "agent": "db"
-        },
-        "clean-git": {
-            "template": "Inspect git status, clean untracked scratch files, and auto-format Python (black) and PHP (php-cs-fixer) code before staging.",
-            "description": "Clean workspace and auto-format code",
-            "agent": "coder"
-        },
-        "multitask": {
-            "template": "Decompose the task in  into concurrent parallel subagents (explore, db, plan, coder, test, review) following ~/.config/opencode/commands/multitask.md.",
-            "description": "Decompose task across parallel subagents",
-            "agent": "plan"
         }
     },
     "agent": {
@@ -928,6 +932,51 @@
                 "edit": "allow",
                 "bash": "deny"
             }
+        },
+        "build": {
+            "description": "Scaffolding, creating migrations, services, jobs, policies, system updates, and workspace builds.",
+            "mode": "primary",
+            "model": "omniroute/combo-code-heavy",
+            "permission": {
+                "edit": "allow",
+                "bash": "allow"
+            }
+        },
+        "code-reviewer": {
+            "description": "Deep codebase & security auditor. Follows audit-codebase procedures for tech-stack analysis, vulnerability scanning, and architecture reviews.",
+            "mode": "primary",
+            "model": "omniroute/combo-reason-architect",
+            "permission": {
+                "edit": "deny",
+                "bash": "allow"
+            }
+        },
+        "deep-debugger": {
+            "description": "Deep architectural debugging, stack trace analysis, memory leaks, and async race condition diagnostics.",
+            "mode": "subagent",
+            "model": "omniroute/combo-reason-architect",
+            "permission": {
+                "edit": "allow",
+                "bash": "allow"
+            }
+        },
+        "fastapi": {
+            "description": "FastAPI specialist for scaffolding routers, Pydantic v2 schemas, and dependency injection.",
+            "mode": "subagent",
+            "model": "omniroute/combo-code-heavy",
+            "permission": {
+                "edit": "allow",
+                "bash": "allow"
+            }
+        },
+        "refactor": {
+            "description": "Ponytail lazy senior dev code simplifier. Enforces YAGNI, standard library first, boilerplate deletion, and assert checks.",
+            "mode": "subagent",
+            "model": "omniroute/combo-code-heavy",
+            "permission": {
+                "edit": "allow",
+                "bash": "allow"
+            }
         }
     },
     "permission": {
@@ -970,7 +1019,7 @@
             "command": [
                 "/usr/bin/black",
                 "-q",
-                ""
+                "$FILE"
             ],
             "extensions": [
                 ".py"
