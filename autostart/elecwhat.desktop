@@ -1,0 +1,13 @@
+[Desktop Entry]
+X-GNOME-Autostart-enabled=true
+Name=ElecWhat
+Exec=/usr/bin/elecwhat
+Terminal=false
+Type=Application
+Icon=elecwhat
+StartupWMClass=elecwhat
+GenericName=WhatsApp Client
+SingleMainWindow=true
+Comment=Simple desktop WhatsApp client for linux
+MimeType=x-scheme-handler/whatsapp;
+Categories=Network;Chat;InstantMessaging;X-WhatsApp;

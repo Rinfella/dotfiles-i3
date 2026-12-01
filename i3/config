@@ -252,8 +252,6 @@ for_window [class="Galculator" instance="galculator"] floating enable
 for_window [class="Pavucontrol" instance="pavucontrol"] floating enable
 for_window [class="Blueberry.py" instance="blueberry.py"] floating enable
 for_window [class="Bluetooth-sendto" instance="bluetooth-sendto"] floating enable
-for_window [class="Google-chrome" instance="crx_cinhimbnkkaeohfgghhklpknlkffjgod"] floating enable
-for_window [class="Google-chrome" instance="crx_ahiigpfcghkbjfcibpojancebdfjmoop"] floating enable
 
 
 # Set border of floating window
@@ -270,6 +268,7 @@ for_window [class=".*"] move position center
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XAUTHORITY
 
 exec --no-startup-id xrdb -merge ~/.config/X11/Xresources
+exec --no-startup-id xsettingsd
 exec --no-startup-id picom --config ~/.config/picom/picom.conf
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id ~/.config/i3/scripts/autodetect-display
@@ -285,6 +284,7 @@ exec_always --no-startup-id sleep 1 && feh --randomize --bg-fill ~/Pictures/wall
 # exec --no-startup-id sleep 4 && easyeffects --gapplication-service
 exec --no-startup-id sleep 4 && google-chrome-stable > /dev/null 2>&1
 exec --no-startup-id sleep 4 && kdeconnectd
+exec --no-startup-id dex --autostart --environment i3 --search-paths ~/.config/autostart
 
 # Ensure ALSA hardware channels are unmuted on startup
 exec --no-startup-id amixer -c Generic_1 sset Master unmute && amixer -c Generic_1 sset Headphone unmute && amixer -c Generic_1 sset Speaker unmute

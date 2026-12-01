@@ -1,28 +1,15 @@
-# polybar
+# Polybar (`~/.config/polybar`)
 
-Status bar configuration for i3wm.
+Catppuccin Mocha status bar (`height = 24pt`, rounded corners) with dual-bar layout:
+- **`bar/main`**: Primary monitor (includes `systray`).
+- **`bar/secondary`**: External/secondary monitors (inherits `bar/main` without duplicate `systray`).
 
-## Prerequisites
-- `polybar`
-- JetBrains Mono Nerd Font, Font Awesome / Material icons
-- `i3-wm`, `wireplumber` (audio), `brightnessctl`, `networkmanager`
+## Hotplug & Launch Architecture (`launch.sh`)
+- **Serialized with `flock`:** Uses `${XDG_RUNTIME_DIR:-/tmp}/polybar-launch-${UID}.lock` so concurrent calls from i3 startup, `Mod+Shift+R`, and `autodetect-display` never race or double-stack bars.
+- **Clean teardown:** Sends `polybar-msg cmd quit`, kills any remaining `polybar` processes for `$UID`, and waits up to 3s before relaunching.
+- **Mirror deduplication:** Tracks active `xrandr` coordinate offsets (`+X+Y`) and skips spawning duplicate bars on mirrored outputs.
 
-## Modules & Interactive Clicks
-- **Workspaces:** i3 workspace status with icons
-- **Window Title:** Active focused window
-- **CPU / Memory / Temp:** Hardware resource monitors
-- **Volume / Audio:** Left-click opens `pavucontrol`, scroll adjusts volume, middle-click toggles mute
-- **Brightness:** Scroll to increase/decrease display brightness
-- **Network / WiFi:** Left-click opens `nmtui` in Kitty terminal for instant WiFi selection
-- **Bluetooth:** Left-click opens `bluetui` in Kitty
-- **Battery:** Charge state, percentage, and dynamic ramp icons
-- **Date / Clock:** Time and calendar pop-over
-
-## Management
-```bash
-# Relaunch / reload polybar
-~/.config/polybar/launch.sh
-
-# Check polybar logs
-cat /tmp/polybar.log
-```
+## Modules
+- **Left:** `workspaces` (`pin-workspaces = true`), `weather`, `cpu`, `temperature`, `memory`
+- **Center:** `xwindow`
+- **Right:** `clipboard`, `eth`, `wlan`, `vpn`, `pulseaudio`, `bat-health`, `battery`, `bluetooth`, `time`, `shutdown_menu`, `systray` (`main` only)

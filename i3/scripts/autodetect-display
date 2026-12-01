@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # Auto-detect and apply display layout based on machine type and monitor connection
 
+export DISPLAY="${DISPLAY:-:0}"
+export XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}"
+
+# Collapse burst DRM udev hotplug events into a single layout + Polybar refresh
+exec 8>"${XDG_RUNTIME_DIR:-/tmp}/autodetect-display-${UID}.lock"
+flock -n 8 || exit 0
+sleep 0.5
+
 LAYOUT_DIR="$HOME/.screenlayout"
 
 # Layout override: set to true to use DP portrait mode for dual-external (lid closed)
