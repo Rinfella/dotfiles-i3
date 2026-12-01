@@ -1,70 +1,17 @@
-# zsh
+# Zsh (`~/.config/zsh`)
 
-Zsh shell configuration structured modularly under `conf.d/`.
+Modular Zsh configuration loaded via `.zshenv` → `.zshrc` → `conf.d/*.zsh`.
 
-## Prerequisites
-- `zsh`, `starship` (prompt), `atuin` (shell history), `zoxide` (smart cd)
-- `bat` (cat replacement), `eza` (ls replacement), `navi` (cheatsheet widget)
-- `fzf` (fuzzy search), `mise` (runtime version manager)
-
-## Load Order (`conf.d/`)
-Files are sourced in numerical order at interactive shell startup:
-
-| File | Purpose |
-|------|---------|
-| `00-mise.zsh` | Mise shims in PATH + runtime & dotfile aliases (`mr`, `mdot`, etc.) |
-| `00-tmux.zsh` | Auto-attach or create tmux session |
-| `01-theme.zsh` | Centralized Catppuccin Mocha palette, FZF_DEFAULT_OPTS, and BAT_THEME |
-| `01-options.zsh` | History sharing, auto-cd, correction |
-| `02-keybindings.zsh` | Vi-mode keys, magic Ctrl+Z, Ctrl+Y Yazi CWD widget |
-| `03-aliases.zsh` | Core aliases (git, docker, arch, php, etc.) |
-| `04-mise-node.zsh` | Node / npm environment compatibility |
-| `05-tools.zsh` | `navi` widget (`Ctrl+G`), dynamic `direnv` hook, `thefuck` |
-| `07-worktrees.zsh` | Git worktree helpers for AI agents & parallel branch development (`gwa`, `gws`, `gwr`, `gwm`) |
-| `10-plugins.zsh` | Autosuggestions, syntax highlighting, atuin integration |
-
-## Key Shell Shortcuts
-
-| Key | Action |
-|-----|--------|
-| `Ctrl+R` | Atuin fuzzy history search (or fallback fzf) |
-| `Ctrl+G` | Interactive `navi` command cheat sheet widget |
-| `Ctrl+Y` | Interactive `yazi` file manager popup (changes directory on exit with `q`) |
-| `Ctrl+Z` | Magic toggle: background current app / resume it immediately |
-| `Up / Down` | History substring search (types prefix, filters matching commands) |
-| `Alt+.` | Insert last argument from previous command |
-
-## Essential Aliases
-
-### Navigation & Files
-```bash
-cd <path>        # auto-routed through zoxide (learns frecent paths)
-cdi              # interactive fzf directory picker
-y                # yazi file manager (changes directory on exit)
-ls / ll / la / l # eza with icons & git status
-tree             # directory tree via eza
-cat / catp / bh  # bat (syntax highlighted) / plain / pager
-find             # fd
-json             # jq .
-```
-
-### Git
-```bash
-g                # git
-gs               # git status -sb
-gd / gdc         # git diff / git diff --cached (uses delta)
-gl               # compact decorated git log graph
-lg               # lazygit TUI
-gfb              # interactive fuzzy branch switcher (fzf)
-```
-
-### Development & Mise
-```bash
-mr / mu / mi     # mise run / mise use / mise install
-mup / mls        # mise upgrade / mise ls
-mdot / mdota     # mise dot / mise dot apply
-mdots / mdotd    # mise dot status / mise dot diff
-d / dc / dcu     # docker / compose / compose up -d
-ldc              # lazydocker TUI
-art / tink       # php artisan / php artisan tinker
-```
+## Layout
+- `.zshenv` — XDG base dirs (`XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`), `PATH` (`mise/shims`, `composer`, `yerd`, `go`, `android`), tool history evictions, `OPENCODE_CONFIG_DIR`, and auto-exported `~/.config/ai/env`.
+- `.zshrc` — Loads `conf.d/*.zsh`, initializes `starship` (cached with `-nt` mtime check), and configures completion (`compinit -C`).
+- `conf.d/00-mise.zsh` — `mise` & `mise dot` aliases (`mr`, `mdot`, `mdota`, `mdots`, `mdotd`).
+- `conf.d/00-tmux.zsh` — Auto-attaches/creates collision-safe `session<N>` (or `ssh-<host>` over SSH); bypass with `NO_TMUX=1`.
+- `conf.d/01-options.zsh` — History (`HISTFILE` in `$XDG_STATE_HOME/zsh/history`) & shell options.
+- `conf.d/01-theme.zsh` — Catppuccin Mocha `LS_COLORS` & `fzf` colors.
+- `conf.d/02-keybindings.zsh` — Vi mode, `^y` Yazi picker, navigation keys.
+- `conf.d/03-aliases.zsh` — Core aliases, `y()` Yazi cwd wrapper, `oc`/`ocp`/`ocf`/`oco` OpenCode aliases, and `or-*` OmniRoute helpers (`or-providers` reads `$OMNIROUTE_API_KEY`).
+- `conf.d/04-mise-node.zsh` — Unsets legacy `NVM_DIR`.
+- `conf.d/05-tools.zsh` — `fzf`, `navi` (`^g`), cached `zoxide` & `direnv` (with `-nt` mtime invalidation), `zsh-history-substring-search`, `pkgfile`.
+- `conf.d/07-worktrees.zsh` — Git worktree helpers.
+- `conf.d/10-plugins.zsh` — `zsh-autosuggestions`, `zsh-syntax-highlighting`, and `atuin` (`ATUIN_NOBIND=true`) + `fzf` `Ctrl+R` history search (`viins` & `vicmd`).

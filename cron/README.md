@@ -1,16 +1,4 @@
-# cron
+# Cron (`~/.config/doti3/cron`)
 
-User crontab definitions synced automatically by `mise run cron`.
-
-## Files
-- `duckdns` — Periodically updates DuckDNS dynamic IP via curl every 5 minutes.
-- `battery-alert` — Periodically checks battery status and issues Dunst notifications on low or critical levels every 3 minutes.
-
-## Management
-```bash
-# Sync crontabs from this directory
-mise run cron
-
-# Inspect active crontabs
-crontab -l
-```
+User crontab entries installed via `mise run cron`:
+- `battery-alert` — Runs `~/.config/i3/scripts/battery-alert` every 5 minutes to send Dunst low-battery alerts (`<=15%` normal, `<=5%` critical) with explicit `XDG_RUNTIME_DIR`, `DBUS_SESSION_BUS_ADDRESS`, and `DISPLAY`.

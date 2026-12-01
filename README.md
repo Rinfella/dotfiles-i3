@@ -10,7 +10,7 @@ Dotfiles for **Arch Linux + i3wm**. Managed with [mise](https://mise.jdx.dev).
 curl -fsSL https://raw.githubusercontent.com/Rinfella/dotfiles-i3/master/bootstrap.sh | bash
 ```
 
-Installs `git` → `yay` → `mise` → clones repo → runs full setup automatically.
+Installs `git` + `base-devel` → `yay` → `mise` → clones repo → links `mise/` → runs full setup automatically.
 
 ## ⚡ Day-to-day Commands
 
@@ -22,7 +22,7 @@ mise run packages            # install / sync all packages via yay
 mise run verify              # smoke-test i3, rofi, nvim configs
 mise run cron                # reinstall crontab entries
 mise run udev                # install / refresh monitor hotplug udev rule
-mise run systemd             # reload and enable user systemd services
+mise run systemd             # reload and enable user systemd services & timers
 mise run setup               # full re-run: packages → dotfiles → env → cron → udev → systemd → verify
 ```
 
@@ -30,41 +30,45 @@ mise run setup               # full re-run: packages → dotfiles → env → cr
 
 ## 📚 Component Cheatsheets
 
-Each configuration directory has its own dedicated `README.md` with cheatsheets, keybinds, and setup notes:
+Each configuration directory has its own dedicated `README.md` with detailed configuration, keybinds, and setup notes:
 
 | Component | Directory | Description |
 |-----------|-----------|-------------|
 | **i3wm** | [`i3/`](./i3/README.md) | Window manager, tiling, workspace & monitor hotplug keys |
-| **Neovim** | [`nvim/`](./nvim/README.md) | Lazy.nvim, LSP, Obsidian note-taking, diagnostic & quickfix jumps |
-| **Tmux** | [`tmux/`](./tmux/README.md) | Multiplexer, session persistence, Vim navigation, `Prefix+F` project switcher |
-| **Yazi** | [`yazi/`](./yazi/README.md) | Rust TUI file manager, `Ctrl+Y` picker, and shell `y` wrapper |
-| **Zsh** | [`zsh/`](./zsh/README.md) | Modular shell, Catppuccin theme tokens, `navi` widget (`Ctrl+G`), `atuin` |
-| **Picom** | [`picom/`](./picom/README.md) | Compositor, dual-kawase blur, rounded corners (8px), fading |
-| **Polybar** | [`polybar/`](./polybar/README.md) | Status bar modules, audio/brightness scrolls |
-| **Dunst** | [`dunst/`](./dunst/README.md) | Notification daemon shortcuts & history |
-| **Kitty** | [`kitty/`](./kitty/README.md) | Primary GPU terminal keybinds |
-| **Alacritty** | [`alacritty/`](./alacritty/README.md) | Secondary terminal config |
+| **Neovim** | [`nvim/`](./nvim/README.md) | Lazy.nvim, native LSP, Obsidian, Lazygit, diagnostic & quickfix jumps |
+| **Tmux** | [`tmux/`](./tmux/README.md) | Multiplexer, `C-Space` prefix, session persistence, `Prefix+P` project switcher |
+| **Yazi** | [`yazi/`](./yazi/README.md) | Rust TUI file manager, Catppuccin Mocha flavor, shell `y` wrapper |
+| **Zsh** | [`zsh/`](./zsh/README.md) | Modular shell, `.zshenv`, cached tool hooks, `atuin` + `fzf` (`Ctrl+R`) |
+| **OpenCode** | [`opencode/`](./opencode/README.md) | OpenCode v2 config, OmniRoute gateway, MCP servers, subagents & slash commands |
+| **AI Hub** | [`ai/`](./ai/README.md) | Shared `AGENTS.md`, `env`, MCP configs, and skills across OpenCode / agy / Codex |
+| **Picom** | [`picom/`](./picom/README.md) | Compositor, blur, rounded corners (8px), 75% inactive opacity |
+| **Polybar** | [`polybar/`](./polybar/README.md) | Status bar modules, `flock`-serialized hotplug launcher, tray & audio |
+| **Dunst** | [`dunst/`](./dunst/README.md) | Notification daemon shortcuts & Catppuccin Mocha styling |
+| **Kitty** | [`kitty/`](./kitty/README.md) | Primary GPU terminal (`kitty_mod alt`, JetBrainsMono Nerd Font) |
+| **Alacritty** | [`alacritty/`](./alacritty/README.md) | Minimal secondary terminal config |
 | **Mise** | [`mise/`](./mise/README.md) | Universal runtime versions, task runner, and dotfiles management |
-| **Lazygit** | [`lazygit/`](./lazygit/README.md) | Git TUI, Catppuccin Mocha theme, delta diff pager |
-| **Atuin** | [`atuin/`](./atuin/README.md) | SQLite shell history search (`Ctrl+R`) |
+| **Lazygit** | [`lazygit/`](./lazygit/README.md) | Git TUI, Catppuccin Mocha theme, `delta` pager |
+| **Atuin** | [`atuin/`](./atuin/README.md) | SQLite shell history backend (`Ctrl+R` via `fzf` wrapper) |
 | **Bat** | [`bat/`](./bat/README.md) | Highlighted file viewer and alias helpers |
-| **Rofi** | [`rofi/`](./rofi/README.md) | Application launcher, window switcher, powermenu |
-| **EasyEffects** | [`easyeffects/`](./easyeffects/README.md) | PipeWire audio processing & service controls |
-| **RBW** | [`rbw/`](./rbw/README.md) | Bitwarden / Vaultwarden CLI & Rofi picker (`Mod+p`) |
-| **Ripgrep** | [`ripgrep/`](./ripgrep/README.md) | Global `rg` configuration and flags |
-| **Screenlayout** | [`screenlayout/`](./screenlayout/README.md) | Multi-monitor xrandr scripts & hotplug |
-| **Systemd** | [`systemd/`](./systemd/README.md) | User service units (`easyeffects`, `omniroute`) |
+| **Rofi** | [`rofi/`](./rofi/README.md) | Application launcher, window switcher, powermenu, clipmenu, layout picker |
+| **Rofi Themes** | [`rofi-themes/`](./rofi-themes/README.md) | Custom Rofi theme collection (`deep-purple.rasi`, etc.) |
+| **EasyEffects** | [`easyeffects/`](./easyeffects/README.md) | PipeWire audio presets & systemd service controls |
+| **RBW** | [`rbw/`](./rbw/README.md) | Bitwarden / Vaultwarden CLI & Rofi picker |
+| **Ripgrep** | [`ripgrep/`](./ripgrep/README.md) | Global `rg` configuration and ignore globs |
+| **Screenlayout** | [`screenlayout/`](./screenlayout/README.md) | Multi-monitor `xrandr` scripts & hotplug |
+| **Systemd** | [`systemd/`](./systemd/README.md) | User services & timers (`omniroute`, `opencode-db-vacuum.timer`, `easyeffects`, `yerd`, `tmux`, `clipmenud`) |
+| **Cron** | [`cron/`](./cron/README.md) | User crontab (`battery-alert` low-battery notifier) |
 | **Vim** | [`vim/`](./vim/README.md) | Lightweight fallback editor config |
-| **Wireplumber** | [`wireplumber/`](./wireplumber/README.md) | PipeWire device rename and priority rules |
-| **Composer** | [`composer/`](./composer/README.md) | Global PHP dependencies |
+| **Wireplumber** | [`wireplumber/`](./wireplumber/README.md) | PipeWire rule disabling unused HDMI audio card |
+| **Composer** | [`composer/`](./composer/README.md) | Global PHP dependencies (`laravel/lsp`, `valet-linux`) |
 | **Fastfetch** | [`fastfetch/`](./fastfetch/README.md) | System banner configuration |
-| **Fontconfig** | [`fontconfig/`](./fontconfig/README.md) | Subpixel font rendering & JetBrains Mono rules |
-| **Git** | [`git/`](./git/README.md) | Global gitignore and author defaults |
+| **Fontconfig** | [`fontconfig/`](./fontconfig/README.md) | Monospace font family alias (`JetBrainsMono Nerd Font`) |
+| **Git** | [`git/`](./git/README.md) | Global gitignore (`~/.config/git/ignore`) |
 | **Autostart** | [`autostart/`](./autostart/README.md) | XDG graphical login autostart desktop entries |
+| **GTK (2/3/4)** | `gtk-2.0/`, `gtk-3.0/`, `gtk-4.0/` | Sweet-Dark-v40 theme, Qogir-Dark cursor (40px), Adwaita icons |
 | **NWG-Look** | [`nwg-look/`](./nwg-look/README.md) | GTK theme configurator |
-| **XSettingsd** | [`xsettingsd/`](./xsettingsd/README.md) | Lightweight XSETTINGS daemon for X11 GTK styling |
-| **X11** | [`X11/`](./X11/README.md) | Xresources DPI and antialiasing database |
-| **AI Hub** | [`ai/`](./ai/README.md) | Central knowledge base, MCP servers, and agent rules |
+| **XSettingsd** | [`xsettingsd/`](./xsettingsd/README.md) | Lightweight XSETTINGS daemon for X11 GTK styling (started by i3) |
+| **X11** | [`X11/`](./X11/README.md) | `Xresources` cursor (`Qogir-Dark` 40px) & Xft font rendering settings |
 
 ---
 
@@ -75,19 +79,12 @@ The following configuration files reside directly in the root of `doti3/` and ar
 | File | Target Symlink | Description |
 |------|---------------|-------------|
 | `starship.toml` | `~/.config/starship.toml` | Cross-shell prompt theme (Catppuccin Mocha palette, Git branch & status, runtime versions) |
-| `gitconfig` | `~/.config/gitconfig` | Global Git configuration (default branch `main`, delta pager integration, aliases) |
+| `gitconfig` | `~/.gitconfig` | Global Git configuration (default branch `master`, `delta` pager integration, aliases) |
 | `inputrc` | `~/.config/inputrc` | GNU Readline configuration (case-insensitive tab completion, vi/emacs editing modes) |
-| `curlrc` | `~/.config/.curlrc` | Default curl flags (follows redirects `-L`, automatic retry, secure user agent) |
-| `wgetrc` | `~/.config/wgetrc` | Default wget behavior (passive FTP, resume support, timeout limits) |
-| `npmrc` | `~/.config/npmrc` | Global NPM configuration (XDG path conformance, prefix paths) |
-| `yarnrc` | `~/.config/yarnrc` | Global Yarn cache and storage path overrides |
+| `curlrc` | `~/.config/.curlrc` | Default curl flags (follows redirects `-L`, automatic retry, user agent) |
+| `wgetrc` | `~/.config/wgetrc` | Default wget behavior (resume support, timeout limits, `~/.cache/wget.log`) |
+| `npmrc` | `~/.config/npmrc` | Global NPM XDG cache & prefix paths (`NPM_CONFIG_USERCONFIG`) |
 | `pavucontrol.ini` | `~/.config/pavucontrol.ini` | PulseAudio / PipeWire Volume Control window geometry & tab state |
-| `mimeapps.list` | `~/.config/mimeapps.list` | XDG default application associations (browsers, editors, image viewers) |
-| `deploy.sh` | — | **DEPRECATED** — Legacy bash deployment script (superseded by `mise dot apply`; see [`ai/kb/project/deploy-deprecation.md`](./ai/kb/project/deploy-deprecation.md)) |
+| `mimeapps.list` | `~/.config/mimeapps.list` | XDG default application associations |
+| `deploy.sh` | — | **DEPRECATED** — Legacy bash deployment stub (superseded by `mise dot apply`) |
 | `bootstrap.sh` | — | Cold-start one-liner bootstrap script for fresh Arch-based Linux machines |
-
----
-
-## Architecture & Bootstrapping
-
-For full technical specifications on the `mise`-driven bootstrap architecture, see [`ai/kb/project/plans/2026-09-29-bootstrap-mise-dotfiles.md`](./ai/kb/project/plans/2026-09-29-bootstrap-mise-dotfiles.md).

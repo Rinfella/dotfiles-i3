@@ -8,9 +8,10 @@ alias c='clear'
 # yazi — terminal file manager with cwd-on-quit wrapper
 if command -v yazi >/dev/null 2>&1; then
   function y() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    local tmp cwd
+    tmp="$(mktemp -t "yazi-cwd.XXXXXX")" || return 1
     yazi "$@" --cwd-file="$tmp"
-    if cwd="$(cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
       builtin cd -- "$cwd"
     fi
     rm -f -- "$tmp"
@@ -177,7 +178,7 @@ alias or-status='systemctl --user status omniroute --no-pager'     # OmniRoute d
 alias or-restart='systemctl --user restart omniroute && echo "✔ OmniRoute reloaded"' # Restart OmniRoute gateway
 alias or-logs='journalctl --user -u omniroute -n 50 -f'            # Follow OmniRoute live logs
 alias or-health='curl -s http://127.0.0.1:20128/api/health | jq .' # Check local gateway health
-alias or-providers='curl -s -H "Authorization: Bearer sk-452e2a2a6207984d-6bebb2-6a6a0d10" http://127.0.0.1:20128/api/providers | jq .' # List connected providers
+alias or-providers='curl -s -H "Authorization: Bearer ${OMNIROUTE_API_KEY}" http://127.0.0.1:20128/api/providers | jq .' # List connected providers
 alias or-doctor='~/.local/bin/or-doctor'                            # Deep OmniRoute health & diagnostic probe
 
 

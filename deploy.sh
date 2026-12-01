@@ -8,7 +8,7 @@
 #   mise dot diff     -- preview pending changes
 #   mise run setup    -- full fresh-machine setup
 #
-# This file is retained forr historical reference only.
+# This file is retained for historical reference only.
 # For symlink management, use `mise dot` commands.
 # ----------------------------------------------------------------------------
 

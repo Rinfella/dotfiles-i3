@@ -1,55 +1,18 @@
-# yazi
+# Yazi (`~/.config/yazi`)
 
-Blazing fast terminal file manager written in Rust.
+Terminal file manager configured with the `catppuccin-mocha` flavor (`theme.toml`), custom openers (`yazi.toml`), and Vim-like keybindings (`keymap.toml`).
 
-## Prerequisites
-- `yazi` (managed by mise)
-- `ffmpegthumbnailer`, `7zip`, `jq`, `fd`, `ripgrep`, `fzf`
+## Files
+- `yazi.toml` — Manager layout (`1:4:3` ratio), natural sort, `hidden` shown, `nvim` opener for text/dir fallback.
+- `theme.toml` — `[flavor] use = "catppuccin-mocha"`.
+- `keymap.toml` — Custom keybindings for navigation, selection, tabs, and file actions.
 
-## Shell Integration
-- **`y` alias:** Launches yazi, syncing the active shell directory on exit with `q`
-- **`Ctrl+Y` shortcut:** Interactive popup picker bound in Zsh (`zsh/conf.d/02-keybindings.zsh`) that instantly navigates to the selected folder on `q`
-- **Opener rules:** Configured to invoke `xdg-open` (system default) for PDFs and general files, `feh` for image auto-zooming, and `mpv` for audio/video media
+## Keybindings (`keymap.toml`)
+- **Navigation:** `j`/`k` (move), `h` (`leave` parent), `l` (`enter` child dir), `H`/`L` (history back/forward), `gg`/`G` (top/bottom), `<C-u>`/`<C-d>` (half-page).
+- **Preview:** `<A-j>`/`<A-k>` (scroll preview).
+- **Files:** `<Space>` (toggle select), `o`/`<Enter>` (open), `O` (`open --interactive`), `y`/`x`/`p` (yank/cut/paste), `d`/`D` (trash/delete), `a` (create), `r` (rename).
+- **Search / Jump:** `/` (find), `f` (`filter --smart`), `z` (fzf), `Z` (zoxide).
+- **Tabs:** `t` (create), `<C-q>` (close), `[` / `]` (prev/next).
 
-## Keybinds
-
-### Navigation
-| Key | Action |
-|-----|--------|
-| `h / j / k / l` | Parent dir / Down / Up / Enter dir |
-| `H / L` | History back / History forward |
-| `J / K` | Jump 5 items down / up |
-| `Ctrl+u / Ctrl+d` | Half page up / down |
-| `g g / G` | Go to top / bottom |
-| `~` | Go to home directory |
-
-### Selection & Operations
-| Key | Action |
-|-----|--------|
-| `Space` | Toggle select file |
-| `v` | Enter visual selection mode |
-| `y` | Copy (yank) selected files |
-| `x` | Cut selected files |
-| `p` | Paste files |
-| `d` | Move to trash |
-| `D` | Permanent delete |
-| `a` | Create new file (append `/` for directory) |
-| `r` | Rename |
-| `.` | Toggle hidden files |
-
-### Search & Filter
-| Key | Action |
-|-----|--------|
-| `/` | Filter files in current directory |
-| `f` | Jump to file using fzf |
-| `z` | Jump directory via zoxide |
-| `Z` | Interactive zoxide jump |
-
-### Tabs & View
-| Key | Action |
-|-----|--------|
-| `t` | New tab |
-| `1..9` | Switch to tab 1..9 |
-| `w` | Close tab |
-| `Tab` | Switch between active tabs |
-| `i` | Image/file preview |
+## Shell Integration (`y`)
+`zsh/conf.d/03-aliases.zsh` defines `y()`, which launches `yazi --cwd-file` and `cd`s into the last visited directory on exit.

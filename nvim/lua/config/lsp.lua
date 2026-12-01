@@ -81,6 +81,16 @@ M.servers = {
         args = { "--stdio" },
         root = { ".git" },
     },
+    bash = {
+        binary = "bash-language-server",
+        args = { "start" },
+        root = { ".git" },
+    },
+    toml = {
+        binary = "taplo",
+        args = { "lsp", "stdio" },
+        root = { ".git", "Cargo.toml", "pyproject.toml" },
+    },
 }
 
 -- 2. Helper to find binary in Mason, Composer global, or System
@@ -107,6 +117,9 @@ function M.start(server_key)
 
     if config.args then vim.list_extend(cmd, config.args) end
 
+    local ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
+    local capabilities = ok and cmp_lsp.default_capabilities() or vim.lsp.protocol.make_client_capabilities()
+
     -- Use Native LSP Start API
     vim.lsp.start({
         name = config.binary,
@@ -114,7 +127,7 @@ function M.start(server_key)
         root_dir = vim.fs.root(0, config.root) or vim.fn.getcwd(),
         settings = config.settings,
         init_options = config.init_options,
-        capabilities = require("cmp_nvim_lsp").default_capabilities(),
+        capabilities = capabilities,
     })
 end
 

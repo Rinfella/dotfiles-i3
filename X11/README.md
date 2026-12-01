@@ -1,11 +1,5 @@
-# X11
+# X11 (`~/.config/X11`)
 
-Global X11 resources and display settings.
-
-## Files
-- `Xresources` — X11 resource database setting DPI (`Xft.dpi: 96`), antialiasing, and hinting for legacy X11 applications.
-
-## Applying Changes
-```bash
-xrdb -merge ~/.config/X11/Xresources    # apply resource definitions live
-```
+`Xresources` merged at i3 startup (`xrdb -merge ~/.config/X11/Xresources`):
+- **Cursor:** `Qogir-Dark`, size `40` (aligned with GTK & `xsettingsd`).
+- **Font Rendering (`Xft`):** `antialias: 1`, `hinting: 1`, `hintstyle: hintslight`, `rgba: rgb`.

@@ -1,5 +1,6 @@
 [Unit]
 Description=Clipmenu daemon
+After=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/clipmenud
@@ -10,7 +11,7 @@ MemoryDenyWriteExecute=yes
 NoNewPrivileges=yes
 ProtectControlGroups=yes
 ProtectKernelTunables=yes
-RestrictAddressFamilies=
+RestrictAddressFamilies=AF_UNIX
 RestrictRealtime=yes
 
 # We don't need to do any clean up, so if something hangs (borked xclip, etc),

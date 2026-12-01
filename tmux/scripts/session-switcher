@@ -16,12 +16,12 @@ candidates=$( (
 
 selected="$candidates"
 
-if tmux has-session -t "$selected" 2>/dev/null; then
-  tmux switch-client -t "$selected"
+if tmux has-session -t "=$selected" 2>/dev/null; then
+  tmux switch-client -t "=$selected"
 else
-  session_name=$(basename "$selected" | tr '.' '_')
-  if ! tmux has-session -t "$session_name" 2>/dev/null; then
+  session_name=$(basename "$selected" | tr '.:' '__')
+  if ! tmux has-session -t "=$session_name" 2>/dev/null; then
     tmux new-session -d -s "$session_name" -c "$selected" 2>/dev/null
   fi
-  tmux switch-client -t "$session_name"
+  tmux switch-client -t "=$session_name"
 fi

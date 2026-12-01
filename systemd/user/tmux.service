@@ -4,13 +4,12 @@ Documentation=man:tmux(1)
 
 [Service]
 Type=forking
-Environment=DISPLAY=:0
 ExecStart=/usr/bin/tmux new-session -d
 
 ExecStop=-%h/.config/tmux/plugins/tmux-resurrect/scripts/save.sh
 ExecStop=/usr/bin/tmux kill-server
-KillMode=control-group
 
+Restart=on-failure
 RestartSec=2
 
 [Install]

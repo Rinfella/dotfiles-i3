@@ -1,5 +1,3 @@
-# Rofi themes
+# Rofi Themes (`~/.local/share/rofi/themes`)
 
-> I only use 3 themes for now.
->> These files are required by rofi to load themes properly.
->>> All these files must be copied/cloned into `~/.local/share/rofi/themes/`
+Custom Rofi `.rasi` themes symlinked to `~/.local/share/rofi/themes` via `mise dot apply` (including `deep-purple.rasi`, imported by `~/.config/rofi/config.rasi`).

@@ -1,40 +1,16 @@
-# kitty
+# Kitty (`~/.config/kitty`)
 
-Fast, GPU-accelerated terminal emulator configured as primary terminal in i3wm.
+GPU-accelerated primary terminal configured in `kitty.conf`.
 
-## Prerequisites
-- `kitty`
-- JetBrains Mono Nerd Font
+## Configuration Highlights
+- **Font:** `JetBrainsMono Nerd Font` (size `10.0`).
+- **Theme:** Catppuccin Mocha (`#1e1e2e` background, `#cdd6f4` foreground).
+- **Modifier (`kitty_mod`):** `alt` (note: `kitty_mod+w`, `h`, `j`, `k`, `l`, and `enter` are explicitly mapped to `no_op` so they pass through to `tmux` / `nvim`).
+- **Window:** `remember_window_size no`, `initial_window_width 85c`, `initial_window_height 25c`, `confirm_os_window_close 0`.
 
-## Keybinds (in kitty)
-
-### Windows & Splits
-| Key | Action |
-|-----|--------|
-| `Ctrl+Shift+Enter` | New split window |
-| `Ctrl+Shift+w` | Close split window |
-| `Ctrl+Shift+]` / `[` | Next / previous split window |
-
-### Tabs
-| Key | Action |
-|-----|--------|
-| `Ctrl+Shift+t` | New tab |
-| `Ctrl+Shift+q` | Close tab |
-| `Ctrl+Shift+Right/Left` | Next / previous tab |
-
-### Font & Layout
-| Key | Action |
-|-----|--------|
-| `Ctrl+Shift+equal` | Increase font size |
-| `Ctrl+Shift+minus` | Decrease font size |
-| `Ctrl+Shift+backspace` | Reset font size |
-| `Ctrl+Shift+l` | Switch layout |
-| `Ctrl+Shift+f5` | Reload `kitty.conf` live |
-
-### Scrolling & Copy
-| Key | Action |
-|-----|--------|
-| `Ctrl+Shift+Up/Down` | Scroll line up/down |
-| `Ctrl+Shift+PageUp/PageDown` | Scroll page up/down |
-| `Ctrl+Shift+c` | Copy to clipboard |
-| `Ctrl+Shift+v` | Paste from clipboard |
+## Keybindings
+- `Ctrl+Shift+C` / `Ctrl+Shift+V` — Copy / Paste
+- `Alt+Equal` / `Alt+Minus` / `Alt+Backspace` — Increase / Decrease / Reset font size
+- `Alt+F11` — Toggle fullscreen
+- `Alt+Shift+E` — Edit `kitty.conf`
+- `Alt+F5` — Reload `kitty.conf`

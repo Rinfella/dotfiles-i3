@@ -6,7 +6,7 @@ description = "Upgrade all mise tools and dotfiles"
 run = [
   "mise upgrade --bump",
   "mise run packages",
-  "git -C ~/.config/doti3 fetch --pprune --all",
+  "git -C ~/.config/doti3 fetch --prune --all",
   "git -C ~/.config/doti3 pull --ff-only"
 ]
 
@@ -20,6 +20,5 @@ run = [
 description = "Clean up temporary files and caches"
 run = [
   "mise cache clean",
-  "rm -rf ~/.cache/zsh/starship.zsh",
-  "rm -rf ~/.cache/zsh/atuin.zsh"
+  "rm -rf ~/.cache/zsh/starship.zsh ~/.cache/zsh/atuin.zsh ~/.cache/zsh/zoxide.zsh ~/.cache/zsh/direnv.zsh"
 ]

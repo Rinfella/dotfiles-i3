@@ -3,7 +3,6 @@ return {
     "ThePrimeagen/99",
     dependencies = {
         "nvim-lua/plenary.nvim",
-        "nvim-treesitter/nvim-treesitter",
     },
     -- Configuration options
     opts = {

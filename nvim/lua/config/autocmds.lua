@@ -33,6 +33,7 @@ autocmd("FileType", {
             sql = { "sql" },
             dockerfile = { "dockerfile" },
             yaml = { "yaml" },
+            toml = { "toml" },
             sh = { "bash" },
             bash = { "bash" },
         }
@@ -91,10 +92,10 @@ vim.api.nvim_create_autocmd("VimEnter", {
 -- 6. Open current markdown file in Obsidian GUI app
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "markdown",
-    callback = function()
+    callback = function(args)
         vim.keymap.set("n", "<leader>mp", function()
             local file = vim.fn.expand("%:p")
-            vim.cmd("silent !obsidian " .. vim.fn.shellescape(file) .. " &")
-        end, { desc = "Open in Obsidian" })
+            vim.fn.jobstart({ "obsidian", file }, { detach = true })
+        end, { buffer = args.buf, desc = "Open in Obsidian" })
     end,
 })

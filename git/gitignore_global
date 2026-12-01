@@ -65,7 +65,7 @@ vendor/
 composer.lock.bak
 
 # Rust
-target/
+# (target/ already ignored above under Build artifacts)
 
 # ── Misc tools ────────────────────────────────────────────
 .direnv/

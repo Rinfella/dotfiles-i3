@@ -12,7 +12,7 @@ keymap = [
 	{ on = [ "j" ],         run = "arrow 1",    desc = "Move cursor down" },
 	{ on = [ "k" ],         run = "arrow -1",   desc = "Move cursor up" },
 	{ on = [ "h" ],         run = "leave",      desc = "Go to parent directory" },
-	{ on = [ "l" ],         run = "open --with", desc = "Open selected files" },
+	{ on = [ "l" ],         run = "enter",      desc = "Enter the child directory" },
 	
 	# Secondary navigation (arrows - for non-vim users)
 	{ on = [ "<Down>" ],    run = "arrow 1",    desc = "Move cursor down" },

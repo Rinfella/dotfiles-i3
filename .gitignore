@@ -33,18 +33,15 @@ zsh/.zsh_history
 ai/*
 !ai/kb/
 !ai/skills/
-!ai/RULES.md
 !ai/README.md
 !ai/AGENTS.md
 ai/env*
 ai/*.env
 docs/
 opencode/.caveman-active
-opencode/kb
 opencode/memory
 opencode/plugins/
 opencode/skills
-opencode/superpowers
 opencode/*.json
 !opencode/rate-limit-fallback.json
 
@@ -52,11 +49,14 @@ opencode/*.json
 zsh/completions/
 # Vim state
 vim/.vim/
+# GTK3 machine-local file manager bookmarks (contains $HOME path)
+gtk-3.0/bookmarks
 # Composer local auth/config (tokens) — only composer.json/lock tracked
 composer/auth.json
 composer/config.json
-# systemd enable symlinks (recreated by deploy.sh enable loop)
+# systemd enable symlinks (recreated by mise run systemd)
 systemd/user/default.target.wants/
+systemd/user/timers.target.wants/
 # Config backups
 **/backup-*.ini
 **/backup-*.conf

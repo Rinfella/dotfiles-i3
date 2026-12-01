@@ -32,7 +32,7 @@ gui:
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --paging=never
+      command: delta --dark --paging=never
   autoFetch: true
   autoRefresh: true
   branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"

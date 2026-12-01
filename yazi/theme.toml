@@ -10,8 +10,3 @@
 use = "catppuccin-mocha"
 
 # : }}}
-
-# Loading the base configuration - actual styling happens in flavors
-# The syntax highlighting theme (if desired)
-[mgr]
-syntect_theme = "nord"

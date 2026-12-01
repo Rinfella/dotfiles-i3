@@ -1,0 +1,6 @@
+{
+    "device": "alsa_output.pci-0000_07_00.1.HiFi__HDMI1__sink",
+    "device-description": "Renoir/Cezanne HDMI/DP Audio Controller HDMI / DisplayPort 1 Output (Stereo)",
+    "device-profile": "HDMI / DisplayPort 1 Output",
+    "preset-name": "Tangzu Waner SG2"
+}

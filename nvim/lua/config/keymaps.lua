@@ -31,8 +31,8 @@ map("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "Quickfix List
 map("n", "<leader>xL", "<cmd>Trouble loclist toggle<cr>", { desc = "Location List (Trouble)" })
 
 -- Fast Diagnostic Navigation (Native Floating Popups)
-map("n", "[d", function() vim.diagnostic.goto_prev({ float = true }) end, { desc = "Previous Diagnostic" })
-map("n", "]d", function() vim.diagnostic.goto_next({ float = true }) end, { desc = "Next Diagnostic" })
+map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Previous Diagnostic" })
+map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next Diagnostic" })
 
 -- Fast Quickfix & Location List Navigation
 map("n", "[q", "<cmd>cprev<cr>", { desc = "Previous Quickfix Item" })
@@ -41,8 +41,8 @@ map("n", "[l", "<cmd>lprev<cr>", { desc = "Previous Location Item" })
 map("n", "]l", "<cmd>lnext<cr>", { desc = "Next Location Item" })
 
 -- === 99 (AI Agent) ===
-map("n", "<leader>9v", function() require("99").visual() end, { desc = "99: Visual Selection" })
-map("n", "<leader>9V", function() require("99").visual({ prompt = true }) end, { desc = "99: Visual (Prompt)" })
+map("v", "<leader>9v", function() require("99").visual() end, { desc = "99: Visual Selection" })
+map("v", "<leader>9V", function() require("99").visual({ prompt = true }) end, { desc = "99: Visual (Prompt)" })
 map("n", "<leader>9s", function() require("99").stop_all_requests() end, { desc = "99: Stop Requests" })
 map("n", "<leader>9l", function() require("99").view_logs() end, { desc = "99: View Logs" })
 map("n", "<leader>9i", function() require("99").info() end, { desc = "99: Info" })
@@ -62,7 +62,7 @@ map("n", "<leader>nm", "<cmd>Obsidian tomorrow<cr>",      { desc = "Obsidian: To
 -- Templates & Creation
 map("n", "<leader>nt", "<cmd>Obsidian template<cr>",      { desc = "Obsidian: Insert Template" })
 map("n", "<leader>ni", "<cmd>Obsidian new_from_template<cr>", { desc = "Obsidian: New from Template" })
-map("v", "<leader>nx", "<cmd>ObsidianExtractNote<cr>",    { desc = "Obsidian: Extract Selection → Note" })
+map("v", "<leader>nx", "<cmd>Obsidian extract_note<cr>",    { desc = "Obsidian: Extract Selection → Note" })
 map("n", "<leader>ns", "<cmd>Obsidian new<cr>",           { desc = "Obsidian: New Scratch/Inbox" })
 
 -- Links & Graph
@@ -84,10 +84,12 @@ map("n", "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", { desc = "Term Flo
 
 -- === Smart gf for Obsidian ===
 map("n", "gf", function()
-    if require("obsidian").util.cursor_on_markdown_link() then
-        return "<cmd>ObsidianFollowLink<cr>"
-    else
-        return "gf"
+    if vim.bo.filetype == "markdown" then
+        local ok, obsidian = pcall(require, "obsidian")
+        if ok and obsidian.util and obsidian.util.cursor_on_markdown_link() then
+            return "<cmd>Obsidian follow_link<cr>"
+        end
     end
+    return "gf"
 end, { noremap = false, expr = true, desc = "Follow Obsidian Link" })
 

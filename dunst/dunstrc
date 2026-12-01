@@ -45,7 +45,8 @@
 
     # --- Icons ---
     enable_recursive_icon_lookup = true
-    icon_theme = Papirus # Or your preferred modern theme (Adwaita can look a bit dated)
+    # Preferred modern icon theme (Adwaita can look dated)
+    icon_theme = Papirus
     # Removed the hardcoded Adwaita paths so Dunst can dynamically fetch larger icons
     icon_position = left
     # Bumped icon size from 16 to 48 so they look like proper Material avatars/thumbnails
@@ -54,7 +55,7 @@
     # --- Interaction ---
     sticky_history = no
     history_length = 10
-    dmenu = /usr/bin/dmenu -p dunst
+    dmenu = /usr/bin/rofi -dmenu -p dunst
     browser = /usr/bin/google-chrome-stable
     mouse_left_click = close_current
     mouse_middle_click = do_action, close_current

@@ -1,6 +1,6 @@
 configuration {
     font:                "Noto Sans Regular 11";
-    show-icons:          true;
+    show-icons:          false;
     display-dmenu:       "Clipboard";
     scroll-method:       0;
     disable-history:     true;
@@ -77,10 +77,6 @@ element-text {
     background-color: inherit;
     text-color:       inherit;
     font:             "Noto Sans Regular 10";
-}
-
-element-icon {
-    size: 0;
 }
 
 element.normal.normal {

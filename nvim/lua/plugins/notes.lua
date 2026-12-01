@@ -73,6 +73,7 @@ return {
     -- Auto Session
     {
         "rmagatti/auto-session",
+        lazy = false,
         config = function()
             require("auto-session").setup({
                 suppress_dirs = { "~/", "~/projects", "~/Downloads", "/" },

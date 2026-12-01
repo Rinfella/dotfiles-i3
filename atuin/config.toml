@@ -20,5 +20,5 @@ filter_mode_shell_up_key_binding = "directory"
 # You can remove this later if you want to sync between your on-prem/cloud boxes
 auto_sync = false
 
-# Pressing ctrl-c will exit the UI and clear the prompt
+# Enable Ctrl+0..9 quick-select shortcuts when Atuin UI is active
 ctrl_n_shortcuts = true

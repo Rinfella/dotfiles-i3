@@ -2,7 +2,7 @@
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_STATE_HOME="$HOME/.local/staate"
+export XDG_STATE_HOME="$HOME/.local/state"
 
 # Define ZDOTDIR to keep $HOME clean
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
@@ -38,11 +38,11 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 export PATH="$HOME/bin:$HOME/.config/composer/vendor/bin:$PATH"
 
 # Yerd PHP shims (php, composer, etc.)
-export PATH="/home/rf/.local/share/yerd/bin:$PATH"
-export PHPRC="/home/rf/.local/share/yerd/php-cli.ini"
+export PATH="$HOME/.local/share/yerd/bin:$PATH"
+export PHPRC="$HOME/.local/share/yerd/php-cli.ini"
 
 # late.sh 
-export PATH="/home/rf/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Android SDK tools
 export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -71,7 +71,7 @@ export GOPATH="$XDG_DATA_HOME/go"
 export PATH="$GOPATH/bin:$PATH"
 
 # NPM & NVM
-export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npmrc"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
 export NVM_DIR="$XDG_DATA_HOME/nvm"
 export BUN_INSTALL="$XDG_DATA_HOME/bun"
@@ -110,6 +110,9 @@ export PULSE_COOKIE="$XDG_CONFIG_HOME/pulse/cookie"
 
 # Shared AI environment variables — auto-export so MCP servers inherit API keys
 set -a; source "$XDG_CONFIG_HOME/ai/env"; set +a
+
+# OpenCode — point directly to real doti3 path so file watcher works without symlink ENOTDIR
+export OPENCODE_CONFIG_DIR="$HOME/.config/doti3/opencode"
 
 # Gitlab CLI config
 export GITLAB_GROUP="lailen"
