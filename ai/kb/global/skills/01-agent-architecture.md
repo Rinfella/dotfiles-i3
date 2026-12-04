@@ -26,7 +26,7 @@
 
 **Per-project**: Place `mcp_config.json` in project root for project-specific MCPs (overrides global).
 
-**Data** (NOT shared): `antigravity/` brain, conversations, annotations, browser recordings, implicit, knowledge.
+**Data** (NOT shared): private agent brain, conversations, annotations, browser recordings, implicit context, and local knowledge.
 
 ### OpenCode (`~/.config/opencode/`)
 

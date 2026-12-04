@@ -25,6 +25,6 @@ Whenever a new feature is requested:
 - Keep cloud configurations separate from business logic.
 
 ## 6. Central AI Hub & Tool Awareness
-- **Live Web Research**: Use `omniroute_web_search` for fresh documentation and technical lookups.
-- **Persistent Memory**: Use `omniroute_memory_search` to recall shared engineering rules and previous bug resolutions.
+- **Live Web Research**: Use the configured web research tool or browser workflow for fresh documentation and technical lookups.
+- **Persistent Memory**: Consult the shared knowledge base files under `~/.config/ai/kb/` when prior engineering rules or resolutions are needed.
 - **Subagent Offloading**: When tasks require wide file scans or test runs, delegate to specialized subagents (`explore`, `test`, `devops`) to preserve primary reasoning quota.

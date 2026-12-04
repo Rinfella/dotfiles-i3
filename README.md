@@ -21,6 +21,8 @@ mise dot diff                # preview pending changes
 mise run packages            # install / sync all packages via yay
 mise run verify              # smoke-test i3, rofi, nvim configs
 mise run health              # read-only cross-component health audit
+mise run secrets             # scan tracked files for common credential formats
+mise run screenlayout-check  # validate layouts and inspect active X outputs
 mise run cron                # reinstall crontab entries
 mise run udev                # install / refresh monitor hotplug udev rule
 mise run systemd             # reload and enable user systemd services & timers

@@ -65,6 +65,9 @@ mise dot ls
 # Run a named task
 mise run packages     # install all system packages
 mise run verify       # smoke-test configs
+mise run health       # cross-component configuration and service audit
+mise run secrets      # scan tracked files for common credential formats
+mise run screenlayout-check  # validate display scripts and inspect X outputs
 mise run cron         # reinstall crontab
 
 # List all available tasks
@@ -96,8 +99,12 @@ mise run setup
 # Update all tools
 mise upgrade --bump
 
-# Verify all configs work
+# Verify configs and runtime services
 mise run verify
+mise run health
+
+# Before committing changes
+mise run secrets
 
 # Push dotfile changes
 git push origin feat/your-branch

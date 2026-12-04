@@ -16,7 +16,7 @@ OmniRoute runs locally as an intelligent OpenAI-compatible proxy and routing gat
 
 ## 2. Multi-Provider Bulletproof Combos
 
-OmniRoute pools **23 connected AI providers** into a strict 4-tier cognitive hierarchy. Every combo is configured with an explicit **1,048,576 token context window** (`context_length: 1048576`) to prevent premature history pruning or tool truncation down to 2k characters:
+OmniRoute pools the currently connected providers into a strict 4-tier cognitive hierarchy. Every combo is configured with an explicit **1,048,576 token context window** (`context_length: 1048576`) to prevent premature history pruning or tool truncation down to 2k characters:
 
 ```
 Tier 1: Connected paid or OAuth providers
@@ -100,7 +100,7 @@ OpenCode is configured with 10 specialized agents in `opencode.json` capable of 
 Registered in `~/.config/opencode/commands/`:
 
 - **`/multitask <task>`**: Automatically orchestrates the parallel subagent pipeline above.
-- **`/providers`**: Queries OmniRoute to show live status, latency, and quota state of your 23 providers.
+- **`/providers`**: Queries OmniRoute to show live status, latency, and quota state of connected providers.
 - **`/db-schema [table]`**: Uses Tabularis MCP to describe table definitions, foreign keys, and indexes in markdown.
 - **`/clean-git`**: Audits git status, strips untracked scratch files, and runs formatters (`black` for Python, `php-cs-fixer` for PHP).
 - **`/refactor-ponytail`**: Simplifies code according to Ponytail lazy senior dev principles.

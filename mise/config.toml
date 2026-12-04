@@ -116,7 +116,7 @@ run = """
 yay -S --needed --noconfirm \
   i3-wm picom polybar rofi dunst alacritty kitty tmux vim \
   blueman brightnessctl playerctl maim xdotool feh thunar \
-  easyeffects imagemagick i3blocks polkit-gnome network-manager-applet \
+  easyeffects remmina firewalld pipewire pipewire-pulse wireplumber imagemagick i3blocks polkit-gnome network-manager-applet \
   xsettingsd nwg-look \
   clipmenu rbw rofi-rbw composer php \
   fzf ripgrep fd jq chafa \
@@ -288,6 +288,40 @@ else
 fi
 
 exit "$failures"
+"""
+
+[tasks.secrets]
+description = "Scan tracked files for common credential formats"
+run = """
+set -u
+pattern='(^|[^A-Za-z])(sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]+ PRIVATE KEY-----)'
+ROOT="$HOME/.config/doti3"
+if git -C "$ROOT" grep -n -I -E "$pattern" -- . ':(exclude)**/*.md' ':(exclude)**/*.example'; then
+  echo "Potential credential pattern found in tracked files." >&2
+  exit 1
+fi
+echo "No common credential formats found in tracked files."
+"""
+
+[tasks.screenlayout-check]
+description = "Validate screen layout scripts and inspect active X outputs"
+run = """
+set -euo pipefail
+for script in "$HOME/.config/doti3"/screenlayout/*.sh; do
+  bash -n "$script"
+done
+if command -v xrandr >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then
+  if xrandr --query >/tmp/doti3-xrandr-check 2>/dev/null; then
+    awk '/ connected| disconnected/ {print}' /tmp/doti3-xrandr-check
+    rm -f /tmp/doti3-xrandr-check
+  else
+    rm -f /tmp/doti3-xrandr-check
+    echo "xrandr inspection skipped: display is unavailable."
+  fi
+else
+  echo "xrandr inspection skipped: no active X display."
+fi
+echo "Screen layout scripts are syntactically valid."
 """
 
 [tasks.doctor]
