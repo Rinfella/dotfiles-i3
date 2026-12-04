@@ -9,7 +9,7 @@ Xrandr monitor configurations for multi-display and laptop setups.
 ## Scripts Available
 | Script | Layout Mode | i3 Keybind |
 |---|---|---|
-| `single.sh` | Laptop internal display only (eDP-1) | `Mod+Shift+s` |
+| `single.sh` | Laptop internal display only (`eDP`) | `Mod+Shift+s` |
 | `extended-right.sh` | Ext Right (laptop + HDMI) | `Mod+Shift+m` |
 | `extended-up.sh` | Ext Up (laptop + HDMI) | `Mod+Shift+u` |
 | `extended-left.sh` | Ext Left (laptop + HDMI) | — |

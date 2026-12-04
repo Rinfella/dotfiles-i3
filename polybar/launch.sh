@@ -41,11 +41,11 @@ if command -v xrandr >/dev/null 2>&1; then
     fi
 
     if [[ "$m" == "$primary_monitor" ]]; then
-      MONITOR=$m polybar main -c ~/.config/polybar/config.ini >/dev/null 2>&1 &
+      MONITOR=$m polybar main -c ~/.config/polybar/config.ini 9>&- >/dev/null 2>&1 &
     else
-      MONITOR=$m polybar secondary -c ~/.config/polybar/config.ini >/dev/null 2>&1 &
+      MONITOR=$m polybar secondary -c ~/.config/polybar/config.ini 9>&- >/dev/null 2>&1 &
     fi
   done < <(xrandr --query | awk '/ connected / {print $1}')
 else
-  polybar main -c ~/.config/polybar/config.ini >/dev/null 2>&1 &
+  polybar main -c ~/.config/polybar/config.ini 9>&- >/dev/null 2>&1 &
 fi

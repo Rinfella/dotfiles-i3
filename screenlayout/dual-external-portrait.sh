@@ -7,7 +7,7 @@ if ! xrandr | grep -q "^DisplayPort-1 connected"; then
     exit 1
 fi
 
-if ! xrandr | grep -q "^HDMI-A- κάθε connected"; then
+if ! xrandr | grep -q "^HDMI-A-0 connected"; then
     notify-send -u normal "Screen Layout" "HDMI not connected, cannot apply dual-external layout"
     exit 1
 fi

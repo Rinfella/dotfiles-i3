@@ -109,7 +109,11 @@ export PYTHON_HISTORY="$XDG_STATE_HOME/python_history"
 export PULSE_COOKIE="$XDG_CONFIG_HOME/pulse/cookie"
 
 # Shared AI environment variables — auto-export so MCP servers inherit API keys
-set -a; source "$XDG_CONFIG_HOME/ai/env"; set +a
+if [[ -r "$XDG_CONFIG_HOME/ai/env" ]]; then
+  set -a
+  source "$XDG_CONFIG_HOME/ai/env"
+  set +a
+fi
 
 # OpenCode — point directly to real doti3 path so file watcher works without symlink ENOTDIR
 export OPENCODE_CONFIG_DIR="$HOME/.config/doti3/opencode"

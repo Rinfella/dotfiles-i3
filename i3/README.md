@@ -90,10 +90,17 @@ i3 window manager configuration for Arch Linux.
 
 ## Scripts (`i3/scripts/`)
 - `autodetect-display` — triggered automatically via udev on HDMI/DP plug
-- `battery-alert` — battery charge monitor issuing Dunst alerts for low/critical battery
-- `bat-health` — battery health and degradation calculator
+- `battery-status` — one Bash helper with `status`, `health`, and `alert` modes for i3blocks, Polybar, and cron
 - `lock-screen` — blurred screenshot lock via `i3lock`
 - `powermenu` — rofi-based logout/reboot/poweroff
 - `screen-layout` — rofi monitor selector
 - `volume_brightness` — OSD popups on volume/brightness change
 - `keyhint-2` — quick-reference GUI for shortcuts
+
+## Tray reliability
+
+Polybar owns the system tray on the primary monitor. i3 starts Polybar before
+`nm-applet` and restarts the applet with `--sm-disable` after the tray exists.
+The tray is explicitly right-aligned on the primary bar. There is deliberately
+no global `for_window [class=".*"] move position center` rule because that can
+misplace applets and unrelated windows.

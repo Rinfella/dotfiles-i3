@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Battery status, health, and notification helper for i3blocks, Polybar, and cron.
+set -euo pipefail
+
+BAT_PATH="${BAT_PATH:-}"
+if [[ -z "$BAT_PATH" ]]; then
+  for candidate in /sys/class/power_supply/BAT*; do
+    [[ -d "$candidate" ]] && { BAT_PATH="$candidate"; break; }
+  done
+fi
+
+read_value() {
+  local file="$1" fallback="${2:-}"
+  if [[ -r "$file" ]]; then
+    IFS= read -r value < "$file" || true
+    printf '%s' "$value"
+  else
+    printf '%s' "$fallback"
+  fi
+}
+
+mode="${1:-status}"
+if [[ -z "$BAT_PATH" ]]; then
+  [[ "$mode" == status ]] && printf ' N/A\n N/A\n'
+  exit 0
+fi
+
+capacity="$(read_value "$BAT_PATH/capacity" 0)"
+state="$(read_value "$BAT_PATH/status" Unknown)"
+
+case "$mode" in
+  status)
+    if (( capacity < 10 )); then icon=''; color='#f38ba8'
+    elif (( capacity < 25 )); then icon=''; color='#fab387'
+    elif (( capacity < 50 )); then icon=''; color='#f9e2af'
+    elif (( capacity < 80 )); then icon=''; color='#a6e3a1'
+    else icon=''; color='#a6e3a1'
+    fi
+    [[ "$state" == Charging* ]] && icon='󰂄'
+    text="<span color='$color'>$icon $capacity%</span>"
+    printf '%s\n%s\n' "$text" "$text"
+    if [[ "$state" == Discharging* && "$capacity" -lt 10 ]]; then
+      exit 33
+    fi
+    ;;
+  health)
+    full="$(read_value "$BAT_PATH/energy_full" "$(read_value "$BAT_PATH/charge_full" 0)")"
+    design="$(read_value "$BAT_PATH/energy_full_design" "$(read_value "$BAT_PATH/charge_full_design" 0)")"
+    if [[ "$design" =~ ^[1-9][0-9]*$ && "$full" =~ ^[0-9]+$ ]]; then
+      printf ' %s%%\n' "$((100 * full / design))"
+    else
+      printf ' N/A\n'
+    fi
+    ;;
+  alert)
+    [[ "$state" == Discharging* ]] || exit 0
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+    export DISPLAY="${DISPLAY:-:0}"
+    if (( capacity <= 5 )); then
+      notify-send -u critical -i battery-empty "⚡ CRITICAL BATTERY: ${capacity}%" "Connect charger immediately! System will hibernate soon."
+    elif (( capacity <= 15 )); then
+      notify-send -u normal -i battery-caution "🔋 Low Battery Warning" "Battery level is at ${capacity}%. Plug in AC adapter."
+    fi
+    ;;
+  *)
+    printf 'usage: %s {status|health|alert}\n' "$0" >&2
+    exit 2
+    ;;
+esac
