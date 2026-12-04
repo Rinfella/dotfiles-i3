@@ -1,7 +1,9 @@
 [Unit]
 Description=Easy Effects Daemon
 After=pipewire.service
-Requires=pipewire.service
+Wants=pipewire.service
+After=pipewire.socket
+Requires=pipewire.socket
 Conflicts=pulseaudio.service
 
 [Service]
