@@ -1,0 +1,11 @@
+[Unit]
+Description=Run OmniRoute configuration audit periodically
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=30min
+Persistent=true
+Unit=omniroute-audit.service
+
+[Install]
+WantedBy=timers.target

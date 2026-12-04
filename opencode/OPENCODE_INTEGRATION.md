@@ -19,7 +19,7 @@ OmniRoute runs locally as an intelligent OpenAI-compatible proxy and routing gat
 OmniRoute pools **23 connected AI providers** into a strict 4-tier cognitive hierarchy. Every combo is configured with an explicit **1,048,576 token context window** (`context_length: 1048576`) to prevent premature history pruning or tool truncation down to 2k characters:
 
 ```
-Tier 1: Paid AGY Subscription (Claude Opus/Sonnet Nov 25 ➔ Gemini 3.8 Flash High active now)
+Tier 1: Connected paid or OAuth providers
   │
   ▼
 Tier 2: Elite High-IQ Free Models (Mistral Codestral ➔ Dahl MiniMax ➔ Ollama DeepSeek)
@@ -35,11 +35,11 @@ Tier 4: Zero-Cost Safety Net (TokenHarbor DeepSeek Free ➔ Void-AI GPT-4.1 Mini
 
 | Combo Model ID | Strategy | Verified Fallback Chain | Primary Agent Role |
 | :--- | :---: | :--- | :--- |
-| **`omniroute/combo-code-heavy`** | **`priority`** | 1. **AGY Claude Sonnet 4.6** (Active Nov 25)<br>2. **AGY Gemini 3.8 Flash High** (Active NOW, 1M context)<br>3. **Mistral Codestral Latest** (256k context, ~0.8s)<br>4. **NVIDIA Nemotron 3.5 Super VL 120B** (~0.7s)<br>5. **OpenRouter Nemotron 3.5 Super VL Free** (~1.2s)<br>6. **TokenHarbor DeepSeek V4.1 Flash Free** (~2.0s)<br>7. **Void-AI GPT-4.1 Mini** | Primary development: powers `@coder`, `@test`, and `@debug`. Guaranteed zero downtime during quota limits. |
-| **`omniroute/combo-reason-architect`** | **`priority`** | 1. **AGY Claude Opus 4.6 Thinking** (Active Nov 25)<br>2. **AGY Claude Sonnet 4.6**<br>3. **AGY Gemini 3.8 Flash High** (High reasoning, 1M context)<br>4. **OpenRouter Nemotron 3.5 Super VL Free** (~1.2s)<br>5. **Mistral Codestral Latest** (~0.8s)<br>6. **NVIDIA Nemotron 3.5 Super VL 120B** (~0.7s)<br>7. **TokenHarbor DeepSeek V4.1 Flash Free** (~2.0s)<br>8. **Void-AI GPT-4.1 Mini** | Architecture & planning: powers `@plan` and `@review` with high reasoning budget (24,576 tokens). |
-| **`omniroute/combo-fast-chat`** | **`round-robin`** | • **AGY Gemini 3.5 Flash Lite** (Sub-second flash)<br>• **Void-AI GPT-4.1 Mini**<br>• **MNN-AI Gemini 3.1 Flash Lite**<br>• **Agnes 3.0 Flash**<br>• **Aion Labs Aion 3.0 Mini**<br>• **Ollama Cloud DeepSeek Flash** | Fast conversational helper: powers `@devops` and `@docs` for rapid terminal analysis and documentation. |
+| **`omniroute/combo-code-heavy`** | **`priority`** | Remaining configured coding providers and free fallbacks | Primary development: powers `@coder`, `@test`, and `@debug`. |
+| **`omniroute/combo-reason-architect`** | **`priority`** | Remaining configured reasoning providers and free fallbacks | Architecture and planning. |
+| **`omniroute/combo-fast-chat`** | **`round-robin`** | Remaining configured fast-chat providers | Fast conversational helper. |
 | **`omniroute/combo-free-overflow`** | **`round-robin`** | • **TokenHarbor DeepSeek V4.1 Flash Free**<br>• **OpenRouter Nemotron 3.5 Super VL Free**<br>• **Void-AI GPT-4.1 Mini**<br>• **MNN-AI Gemini 3.1 Flash Lite**<br>• **KiloCode Nemotron Free** | Codebase explorer: powers `@explore` for zero-paid-quota repository mapping and symbol grepping. |
-| **`omniroute/codex-priority-combo`** | **`priority`** | 1. **AGY Claude Sonnet 4.6**<br>2. **AGY Gemini 3.8 Flash High**<br>3. **Mistral Codestral Latest**<br>4. **OpenRouter Nemotron Free** | Dedicated fallback chain for external Codex CLI sessions. |
+| **`omniroute/codex-priority-combo`** | **`priority`** | Mistral Codestral and remaining configured coding providers | Dedicated fallback chain for external Codex CLI sessions. |
 
 ---
 
@@ -47,14 +47,17 @@ Tier 4: Zero-Cost Safety Net (TokenHarbor DeepSeek Free ➔ Void-AI GPT-4.1 Mini
 
 Greedy wildcard interception in OmniRoute has been disabled. You can select and invoke specific provider models directly in OpenCode without them being hijacked by a combo:
 
-- **`omniroute/agy/gemini-3.8-flash-high`**: Gemini 3.8 Flash High with 1M context and deep reasoning.
-- **`omniroute/agy/claude-sonnet-4-6`**: Direct Claude Sonnet 4.6 (Paid AGY).
-- **`omniroute/agy/claude-opus-4-6-thinking`**: Direct Claude Opus 4.6 Thinking (Paid AGY).
 - **`omniroute/mistral/codestral-latest`**: Mistral Codestral Latest (256k context standalone).
 - **`omniroute/nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`**: NVIDIA Nemotron 120B NIM standalone.
 - **`omniroute/openrouter/nvidia/nemotron-3.5-super-vl:free`**: OpenRouter Nemotron Free standalone.
 - **`omniroute/tokenharbor/deepseek-v4.1-flash:free`**: TokenHarbor DeepSeek Free standalone.
-- **`omniroute/agy/gemini-3.5-flash-lite`**: Ultra-fast flash editor.
+
+### TUI mode switching
+
+- `Shift+Tab` cycles the configured primary agents: `coder`, `plan`, `build`, and `code-reviewer`.
+- `/agents` or `Ctrl+X`, then `A`, opens the agent selector.
+- `/model` changes the session model independently. Selecting an agent does not necessarily replace the session's selected model, so use `/model` when you need an explicit model override.
+- `/omni-mode` reports the configured agent colors and model assignments.
 
 ---
 

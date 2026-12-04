@@ -1,0 +1,17 @@
+# Runtime state and credentials
+.env*
+storage.sqlite*
+cli-token-salt.json
+
+# Generated logs, backups, runtime state, and downloaded binaries
+call_logs/
+db_backups/
+backups/
+runtime/
+server/
+supervisor/
+cloudflared/
+*.pid
+.cache/
+*.tmp
+*.rollback-*

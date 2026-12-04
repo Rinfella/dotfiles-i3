@@ -1,6 +1,6 @@
 # `~/.config/ai` — Shared AI Hub
 
-Single source of truth for shared AI agent instructions, skills, MCP server configs, and environment secrets across OpenCode, Antigravity (`agy`), Codex, and Gemini CLI.
+Single source of truth for shared AI agent instructions, skills, MCP server configs, and environment secrets across OpenCode, Codex, and Gemini CLI.
 
 ## Directory Structure
 
@@ -9,9 +9,9 @@ Single source of truth for shared AI agent instructions, skills, MCP server conf
 ├── AGENTS.md           # Canonical Ponytail ("lazy senior dev") behavioral ruleset
 ├── env                 # Shared API keys & secrets (gitignored, auto-exported in .zshenv)
 ├── mcp/
-│   ├── mcp_config.json # Shared MCP server registry (symlinked by agy at ~/.gemini/antigravity-cli/mcp)
+│   ├── mcp_config.json # Shared MCP server registry
 │   └── <tool>/         # Per-MCP setup & usage notes
-├── skills/             # Shared domain skills (symlinked by OpenCode & agy)
+├── skills/             # Shared domain skills (symlinked by OpenCode)
 ├── projects/           # Per-project agent metadata (gitignored)
 └── sidecars/           # Sidecar runtime state (gitignored)
 ```

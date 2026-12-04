@@ -1,0 +1,9 @@
+[Unit]
+Description=OmniRoute quota-safe configuration audit
+After=omniroute.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.omniroute
+ExecStart=%h/.omniroute/omniroute-audit.sh
+Environment=OMNIROUTE_AUDIT_NOTIFY=1

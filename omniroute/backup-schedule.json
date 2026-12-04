@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "cron": "0 3 * * *",
+  "cloud": false,
+  "encrypt": false,
+  "retention": 5,
+  "updatedAt": "2026-09-25T18:48:02.211Z",
+  "lastRunAt": "2026-12-04T21:30:19.826Z"
+}

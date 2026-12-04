@@ -20,6 +20,7 @@ mise dot status              # check symlink status
 mise dot diff                # preview pending changes
 mise run packages            # install / sync all packages via yay
 mise run verify              # smoke-test i3, rofi, nvim configs
+mise run health              # read-only cross-component health audit
 mise run cron                # reinstall crontab entries
 mise run udev                # install / refresh monitor hotplug udev rule
 mise run systemd             # reload and enable user systemd services & timers
@@ -40,7 +41,8 @@ Each configuration directory has its own dedicated `README.md` with detailed con
 | **Yazi** | [`yazi/`](./yazi/README.md) | Rust TUI file manager, Catppuccin Mocha flavor, shell `y` wrapper |
 | **Zsh** | [`zsh/`](./zsh/README.md) | Modular shell, `.zshenv`, cached tool hooks, `atuin` + `fzf` (`Ctrl+R`) |
 | **OpenCode** | [`opencode/`](./opencode/README.md) | OpenCode v2 config, OmniRoute gateway, MCP servers, subagents & slash commands |
-| **AI Hub** | [`ai/`](./ai/README.md) | Shared `AGENTS.md`, `env`, MCP configs, and skills across OpenCode / agy / Codex |
+| **AI Hub** | [`ai/`](./ai/README.md) | Shared `AGENTS.md`, `env`, MCP configs, and skills across OpenCode / Codex / Gemini CLI |
+| **OmniRoute** | [`omniroute/`](./omniroute/README.md) | Local AI gateway, provider combos, quota-aware fallback, audit, and rollback tools |
 | **Picom** | [`picom/`](./picom/README.md) | Compositor, blur, rounded corners (8px), 75% inactive opacity |
 | **Polybar** | [`polybar/`](./polybar/README.md) | Status bar modules, `flock`-serialized hotplug launcher, tray & audio |
 | **Dunst** | [`dunst/`](./dunst/README.md) | Notification daemon shortcuts & Catppuccin Mocha styling |

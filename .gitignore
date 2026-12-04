@@ -67,3 +67,16 @@ systemd/user/timers.target.wants/
 # Logs
 *.log
 **/*.log
+
+# OmniRoute runtime data and credentials; keep scripts/docs/config templates trackable
+omniroute/.env*
+omniroute/storage.sqlite*
+omniroute/cli-token-salt.json
+omniroute/call_logs/
+omniroute/db_backups/
+omniroute/backups/
+omniroute/runtime/
+omniroute/server/
+omniroute/supervisor/
+omniroute/cloudflared/
+omniroute/*.pid

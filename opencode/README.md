@@ -50,7 +50,7 @@ Configured in `opencode.json` for parallel workload distribution:
 | **`@explore`** | Subagent | `omniroute/combo-free-overflow` | `edit: deny`<br>`bash: allow` | Fast repo reconnaissance: greps symbols and maps files with **zero paid quota**. |
 | **`@review`** | Subagent | `omniroute/combo-reason-architect` | `edit: deny`<br>`bash: deny` | Strict security and quality reviewer: audits staged git diffs for regressions. |
 | **`@test`** | Subagent | `omniroute/combo-code-heavy` | `edit: allow`<br>`bash: allow` | Test engineer: writes isolated unit tests and runs assertions. |
-| **`@fast-patch`** | Subagent | `omniroute/agy/gemini-3.5-flash-lite` | `edit: allow`<br>`bash: allow` | Sub-second flash editor: minor typos, docstrings, and one-liner corrections. |
+| **`@fast-patch`** | Subagent | `omniroute/combo-fast-chat` | `edit: allow`<br>`bash: allow` | Fast editor: minor typos, docstrings, and one-liner corrections. |
 | **`@db`** | Subagent | `omniroute/combo-code-heavy` | `edit: allow`<br>`bash: allow` | Database specialist: inspects schemas via Tabularis MCP, drafts migrations, and verifies indexes. |
 | **`@devops`** | Subagent | `omniroute/combo-fast-chat` | `edit: allow`<br>`bash: allow` | System administrator: systemd services, containers, journalctl logs, and OmniRoute diagnostics. |
 | **`@docs`** | Subagent | `omniroute/combo-fast-chat` | `edit: allow`<br>`bash: deny` | Technical writer: drafts READMEs, changelogs, and API documentation. |

@@ -34,6 +34,7 @@ cd ~/.config/doti3
 | `mise/` | Runtime | Runtime version manager (config.toml) |
 | `nvim/` | Editor | Neovim (LazyVim-style) |
 | `opencode/` | AI | Opencode AI coding assistant |
+| `omniroute/` | AI gateway | Provider combos, quota-aware fallback, audit, and rollback tooling |
 | `picom/` | Desktop | Compositor (shadows, blur, transparency) |
 | `polybar/` | Desktop | Status bar |
 | `rofi/` | Desktop | App launcher + window switcher + clipboard + powermenu |
@@ -161,6 +162,13 @@ Config: `doti3/systemd/user/` → `~/.config/systemd/user/`
 - Desktop: i3 + polybar + picom + rofi + dunst + clipmenu
 - Automatic display hotplug (udev rule)
 - Backup on deploy (timestamped backups)
+- Polybar owns the primary-monitor tray; i3 starts it before `nm-applet`, and
+  the launcher closes inherited `flock` descriptors so reloads cannot deadlock.
+- Avoid global i3 `for_window` rules matching every class: tray fallback
+  windows can otherwise be tiled or centered like normal applications.
+- Run `~/.omniroute/omniroute-audit.sh` for a quota-safe audit and
+  `~/.omniroute/omniroute-dry-run.sh` to inspect all combo routes without an
+  upstream inference request. The benchmark is opt-in because it consumes quota.
 - mise for runtime versions (no more nvm/phpv compilation)
 - Catppuccin Mocha theme throughout (kitty, tmux, starship, bat, yazi)
 - JetBrainsMono Nerd Font everywhere

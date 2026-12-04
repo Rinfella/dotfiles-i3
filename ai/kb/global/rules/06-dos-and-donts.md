@@ -26,7 +26,7 @@
 ## 3. Provider Quotas & Billing Safety
 - **DO NOT:**
   - Never use paid providers (such as AWS Bedrock) for routine tasks, exploratory searches, or high-volume loops.
-  - Never bypass the free model tiers when equivalent free models (Kiro, AGY, NVIDIA NIM, Mistral, LiteRouter) are healthy.
+  - Never bypass healthy configured free tiers when equivalent free models (NVIDIA NIM, Mistral, LiteRouter, Kiro when available) exist.
 - **DO:**
   - Quarantine expensive paid endpoints strictly as terminal fallback or deep architectural subagent tasks.
   - Use compression filters (`ccr`, `lite`, `rtk`, `caveman`) on OmniRoute to conserve token budgets and stay within context limits.
