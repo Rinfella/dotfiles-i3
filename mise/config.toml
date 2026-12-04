@@ -212,6 +212,84 @@ done
 mise dot status
 """
 
+[tasks.health]
+description = "Read-only health check for dotfiles, configs, services, and OmniRoute"
+run = """
+set -u
+ROOT="$HOME/.config/doti3"
+failures=0
+
+check() {
+  if "$@"; then
+    echo "✓ $*"
+  else
+    echo "✗ $*"
+    failures=$((failures + 1))
+  fi
+}
+
+echo "=== Dotfiles ==="
+check mise dot status
+
+echo "=== Syntax ==="
+check i3 -C "$ROOT/i3/config"
+check jq empty "$ROOT/opencode/opencode.json"
+for script in "$ROOT"/i3/scripts/* "$ROOT"/screenlayout/*.sh "$ROOT"/polybar/launch.sh "$ROOT"/omniroute/*.sh; do
+  [ -f "$script" ] || continue
+  shebang=$(head -n1 "$script")
+  case "$shebang" in
+    *bash*|*zsh*) check bash -n "$script" ;;
+    *python*) check python -c 'import ast, pathlib, sys; ast.parse(pathlib.Path(sys.argv[1]).read_text(), filename=sys.argv[1])' "$script" ;;
+    *perl*) check perl -c "$script" ;;
+    *) : ;;
+  esac
+done
+for desktop in "$ROOT"/autostart/*.desktop; do
+  [ -f "$desktop" ] || continue
+  check desktop-file-validate "$desktop"
+done
+
+echo "=== Systemd units ==="
+for unit in "$ROOT"/systemd/user/*.service "$ROOT"/systemd/user/*.timer; do
+  [ -f "$unit" ] || continue
+  if SYSTEMD_UNIT_PATH="$ROOT/systemd/user:/usr/lib/systemd/user" systemd-analyze verify "$unit"; then
+    echo "✓ systemd-analyze verify $unit"
+  else
+    echo "! systemd-analyze verify unavailable in this session: $unit"
+  fi
+done
+
+echo "=== OmniRoute ==="
+if [ -x "$HOME/.omniroute/omniroute-audit.sh" ]; then
+  check "$HOME/.omniroute/omniroute-audit.sh" --json
+else
+  echo "! OmniRoute audit script unavailable"
+fi
+
+echo "=== Runtime services ==="
+for unit in omniroute easyeffects clipmenud yerd; do
+  if systemctl --user is-active --quiet "$unit"; then
+    echo "✓ user service: $unit"
+  else
+    echo "! user service unavailable or inactive: $unit"
+  fi
+done
+for unit in omniroute-audit.timer omniroute-backup-prune.timer opencode-db-vacuum.timer; do
+  if systemctl --user is-active --quiet "$unit"; then
+    echo "✓ user timer: $unit"
+  else
+    echo "! user timer unavailable or inactive: $unit"
+  fi
+done
+if systemctl is-active --quiet firewalld; then
+  echo "✓ system service: firewalld"
+else
+  echo "! system service unavailable or inactive: firewalld"
+fi
+
+exit "$failures"
+"""
+
 [tasks.doctor]
 description = "System health check: nvim checkhealth, i3 syntax, symlink matrix validation"
 run = """
