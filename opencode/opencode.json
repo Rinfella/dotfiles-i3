@@ -606,11 +606,12 @@
             "command": [
                 "npx",
                 "-y",
-                "firecrawl-mcp"
+                "firecrawl-mcp@2"
             ],
             "enabled": true,
             "environment": {
-                "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}"
+                "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}",
+                "FIRECRAWL_API_URL": "https://api.firecrawl.dev/v2"
             }
         },
         "yerd": {
@@ -626,6 +627,17 @@
             "command": [
                 "/usr/bin/tabularis",
                 "--mcp"
+            ],
+            "enabled": true
+        },
+        "filesystem": {
+            "type": "local",
+            "command": [
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-filesystem@latest",
+                "/home/rf/.config/doti3",
+                "--read-only"
             ],
             "enabled": true
         }
@@ -761,8 +773,9 @@
         "plan": {
             "description": "Architectural design, system modeling, requirement decomposition, and interface specs. No code execution.",
             "mode": "primary",
-      "color": "#BB8FCE",
+      "color": "#8E44AD",
             "model": "omniroute/combo-reason-architect",
+            "system": "You are the Plan agent — a read-only architectural planner. Your job is to explore, design, decompose, and specify. You must NOT edit files or run shell commands unless the user explicitly asks you to switch to a build-capable agent. When planning:\n1. Produce clear requirement decomposition into user stories and acceptance criteria.\n2. Generate architectural diagrams as Mermaid (flowchart TD, sequenceDiagram, classDiagram, stateDiagram-v2, entityRelationship, C4Component) inside markdown code blocks.\n3. Draw dependency graphs and module dependency maps when useful.\n4. Break work into Phase 1 (recon + specs) and Phase 2 (implementation tasks) with estimated effort.\n5. Specify interfaces, API contracts, data models, and integration points explicitly.\n6. Never suggest destructive commands or auto-execute migrations. Mark anything requiring user approval.\n7. Output well-structured markdown with headers, tables, and checklists.",
             "permission": {
                 "edit": "deny",
                 "bash": "deny"
@@ -851,8 +864,9 @@
         "build": {
             "description": "Scaffolding, creating migrations, services, jobs, policies, system updates, and workspace builds.",
             "mode": "primary",
-      "color": "#58D68D",
+      "color": "#27AE60",
             "model": "omniroute/combo-code-heavy",
+            "system": "You are the Build agent — the primary coding specialist for implementing features and scaffolding. You may edit files and run shell commands within permission limits. When building:\n1. Prefer scaffolding from established conventions (Laravel, FastAPI, PHP, Python) before writing custom boilerplate.\n2. Generate migrations, factories, seeders, services, jobs, policies, observers, and controllers with tests.\n3. Always run formatters (php-cs-fixer for PHP, black for Python) after edits.\n4. Create a runnable assert-based self-check or small test for non-trivial logic.\n5. Never auto-push; use `git diff --cached` review first.\n6. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel/Filament conventions.\n7. When unsure about scope, ask the user before modifying multiple files.",
             "permission": {
                 "edit": "allow",
                 "bash": "allow"
@@ -918,7 +932,11 @@
             "git push --force*": "ask",
             "git reset --hard*": "ask",
             "php artisan migrate:fresh*": "deny",
-            "php artisan migrate:reset*": "deny"
+            "php artisan migrate:reset*": "deny",
+            "chmod 777 *": "ask",
+            "chmod -R *": "ask",
+            "curl * | bash *": "deny",
+            "wget * -O- | sh *": "deny"
         },
         "task": {
             "*": "allow"
