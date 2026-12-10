@@ -181,4 +181,11 @@ alias or-health='curl -s http://127.0.0.1:20128/api/health | jq .' # Check local
 alias or-providers='curl -s -H "Authorization: Bearer ${OMNIROUTE_API_KEY}" http://127.0.0.1:20128/api/providers | jq .' # List connected providers
 alias or-doctor='~/.local/bin/or-doctor'                            # Deep OmniRoute health & diagnostic probe
 
+# ==========================================
+# Dotfiles MCP & Layout
+# ==========================================
+alias dl='screenlayout.sh'                                           # Unified screen layout manager
+alias dlmcp='python3 ~/.config/doti3/dotfiles-mcp/dotfiles_mcp.py'   # Dotfiles MCP server entrypoint
+alias ddoctor='~/.config/doti3/systemd/user-health-check.sh'         # Dotfiles/systemd health check
+
 
