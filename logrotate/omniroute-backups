@@ -1,0 +1,12 @@
+/home/rf/.omniroute/storage.sqlite.bak.* {
+    weekly
+    rotate 4
+    missingok
+    notifempty
+    compress
+    delaycompress
+    sharedscripts
+    postrotate
+        /home/rf/.config/doti3/logrotate/verify-omniroute-backups.sh 2>/dev/null || true
+    endscript
+}
