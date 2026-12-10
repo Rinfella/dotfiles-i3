@@ -2,6 +2,7 @@
 
 > **Host System**: Linux (x86_64) | **OmniRoute Version**: v3.8.54<br>
 > **Runtime Environment**: Node.js `v24.16.0` (pinned via `~/.config/doti3/omniroute/.mise.toml`)<br>
+> **MCP Server**: `mise exec node@24 -- omniroute --mcp` (global mise node is 26; invoke under node 24 from outside this directory)<br>
 > **Local Inference Endpoint**: `http://127.0.0.1:20128/v1`<br>
 > **HTTP Health Check**: `http://127.0.0.1:20128/api/health` | **Providers API**: `http://127.0.0.1:20128/api/providers`<br>
 > **Daemon Service**: `systemctl --user {status|restart|stop} omniroute`<br>

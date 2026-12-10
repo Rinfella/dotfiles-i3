@@ -52,9 +52,9 @@ OmniRoute operates as the local inference proxy on `http://127.0.0.1:20128`:
   - `combo-code-heavy`: High-priority coding models with automatic provider cooldowns and fallbacks.
   - `combo-reason-architect`: Deep thinking models with automatic provider cooldowns and fallbacks.
   - `combo-fast-chat` & `combo-free-overflow`: 100% free multi-provider round-robin for reconnaissance and documentation.
-- **MCP Optimization**:
-  - `omniroute` MCP is **disabled** in OpenCode and `mcp_config.json` to prevent ~10,000 tokens of schema overhead on every turn.
-  - Gateway diagnostics are performed via `/providers` slash command and `or-doctor` CLI.
+- **MCP Status**:
+  - `omniroute` MCP is **enabled** in OpenCode via `mise exec node@24 -- omniroute --mcp` (on-demand provider, health, combo and fallback tooling).
+  - Quota-safe gateway diagnostics are also available via the `/providers` and `/omni-*` slash commands and the `or-doctor` CLI.
 
 ---
 
@@ -67,7 +67,7 @@ All agents share access to lean, high-utility development MCP tools:
 | **`tabularis`** | `/usr/bin/tabularis --mcp` | Non-destructive database inspection, table schemas, and query plans. |
 | **`yerd`** | `yerd mcp` | Local PHP, web server, and development service orchestration. |
 | **`context7`** | `npx -y @upstash/context7-mcp` | Up-to-date framework & library documentation. |
-| **`firecrawl`** | `npx -y firecrawl-mcp` | Deep web crawling, documentation extraction, and search. |
+| **`firecrawl`** | `npx -y firecrawl-mcp@2` | Deep web crawling, documentation extraction, and search. |
 | **`github`** | `npx -y @modelcontextprotocol/server-github` | Pull Requests, issues, and commit inspection. |
 | **`sequential-thinking`**| `npx -y @modelcontextprotocol/server-sequential-thinking` | Multi-step reasoning scratchpad for thorny refactoring tasks. |
 

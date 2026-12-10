@@ -21,17 +21,18 @@ Thin client configuration for OpenCode. Connected to OmniRoute local gateway on 
 
 ## 2. Active MCP Servers
 
-All MCP servers are configured in `opencode.json` using robust execution paths (`npx -y` or absolute system paths):
+All MCP servers are configured in `opencode.json` using robust execution paths (`npx -y`, absolute system paths, or `mise exec` for pinned runtimes):
 
 | Server | Status | Transport Command | Purpose & Environment |
 | :--- | :---: | :--- | :--- |
 | **`tabularis`** | **Enabled** | `/usr/bin/tabularis --mcp` | Safe visual database management, schema inspection, and query plans |
 | **`yerd`** | **Enabled** | `yerd mcp` | Local PHP, web server, and development service orchestration |
 | **`context7`** | **Enabled** | `npx -y @upstash/context7-mcp` | Real-time framework and library documentation lookup (`CONTEXT7_API_KEY`) |
-| **`firecrawl`** | **Enabled** | `npx -y firecrawl-mcp` | Deep web crawling, documentation extraction, and search (`FIRECRAWL_API_KEY`) |
-| **`sequential-thinking`** | **Disabled** | `npx -y @modelcontextprotocol/server-sequential-thinking` | Disabled by default (redundant with reasoning models) |
+| **`firecrawl`** | **Enabled** | `npx -y firecrawl-mcp@2` | Deep web crawling, documentation extraction, and search (`FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL`) |
+| **`sequential-thinking`** | **Enabled** | `npx -y @modelcontextprotocol/server-sequential-thinking` | Structured multi-step reasoning with revision and branching |
 | **`github`** | **Enabled** | `npx -y @modelcontextprotocol/server-github` | Pull Requests, issues, and commit inspection (`GITHUB_TOKEN`) |
-| **`omniroute`** | **Disabled** | `sh -c 'exec node "$(npm root -g)/omniroute/bin/mcp-server.mjs"'` | Disabled by default to save tool-schema tokens (`or-health` / `or-providers` work in Zsh; flip `enabled: true` if needed for `/health`) |
+| **`omniroute`** | **Enabled** | `mise exec node@24 -- omniroute --mcp` | Provider, health, combo and fallback tooling (110 tools). Runs under node 24 because omniroute is installed for node@24 only |
+| **`filesystem`** | **Enabled** | `npx -y @modelcontextprotocol/server-filesystem@latest ~/.config/doti3 --read-only` | Read-only filesystem access scoped to the dotfiles repo |
 
 ---
 
@@ -66,6 +67,7 @@ Custom commands registered in `opencode.json` and `~/.config/opencode/commands/`
 ### Quality of Life & Diagnostics
 - **`/skills`**, **`/multitask <task>`**, **`/audit-codebase`**, **`/audit-db`**
 - **`/health`**, **`/combos`**, **`/speed`**, **`/providers`** (OmniRoute telemetry)
+- **OmniRoute ops (quota-safe)**: **`/omni-health`**, **`/omni-combos`**, **`/omni-fallbacks`**, **`/omni-benchmark`**, **`/omni-mode`**, **`/omni-codex-status`**, **`/omni-dry-run`**, **`/omni-restore`**
 - **`/db-schema [table]`**, **`/clean-git`**, **`/cleanup`**, **`/debug-log`**
 
 ### Workflow & Ponytail Senior Dev

@@ -1,7 +1,7 @@
 # Mise Migration Guide
 
-**Last Updated:** 2026-11-06  
-**Target Version:** mise v2024.10.0+  
+**Last Updated:** 2026-12-10  
+**Target Version:** mise v2026.12.0+  
 
 ---
 
@@ -120,9 +120,10 @@ Located at `~/.config/doti3/mise/config.toml` (symlinked to `~/.config/mise/conf
 
 ```toml
 [tools]
-node   = "24"
-php    = "8.5"
+node   = ["26", "24"]   # 26 default; 24 pinned for OmniRoute
+gradle = "9.4.1"
 go     = "latest"
+deno   = "latest"
 
 [dotfiles]
 "~/.zshenv" = { source = "~/.config/doti3/zsh/.zshenv", mode = "symlink" }
