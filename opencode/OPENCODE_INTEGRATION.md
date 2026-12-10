@@ -100,7 +100,7 @@ OpenCode is configured with 10 specialized agents in `opencode.json` capable of 
 Registered in `~/.config/opencode/commands/`:
 
 - **`/multitask <task>`**: Automatically orchestrates the parallel subagent pipeline above.
-- **`/providers`**: Queries OmniRoute to show live status, latency, and quota state of connected providers.
+- **`/omni-health`**: Queries OmniRoute to show live status, latency, and quota state of connected providers.
 - **`/db-schema [table]`**: Uses Tabularis MCP to describe table definitions, foreign keys, and indexes in markdown.
 - **`/clean-git`**: Audits git status, strips untracked scratch files, and runs formatters (`black` for Python, `php-cs-fixer` for PHP).
 - **`/refactor-ponytail`**: Simplifies code according to Ponytail lazy senior dev principles.

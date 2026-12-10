@@ -54,7 +54,7 @@ OmniRoute operates as the local inference proxy on `http://127.0.0.1:20128`:
   - `combo-fast-chat` & `combo-free-overflow`: 100% free multi-provider round-robin for reconnaissance and documentation.
 - **MCP Status**:
   - `omniroute` MCP is **enabled** in OpenCode via `mise exec node@24 -- omniroute --mcp` (on-demand provider, health, combo and fallback tooling).
-  - Quota-safe gateway diagnostics are also available via the `/providers` and `/omni-*` slash commands and the `or-doctor` CLI.
+  - Quota-safe gateway diagnostics are also available via the `/omni-*` slash commands and the `or-doctor` CLI.
 
 ---
 
@@ -80,7 +80,7 @@ All agents share access to lean, high-utility development MCP tools:
 - **OpenCode Slash Commands**:
   - `/skills`: Displays the catalog of all global agent skills.
   - `/multitask <task>`: Orchestrates concurrent subagents for parallel execution.
-  - `/providers`: Live upstream provider latency and quota audit.
+  - `/omni-health`: Live upstream provider latency and quota audit.
   - `/db-schema [table]`: Markdown representation of database schemas via Tabularis.
   - `/clean-git`: Pre-commit scratch cleanup and formatting.
   - `/refactor-ponytail`: Code simplification audit.

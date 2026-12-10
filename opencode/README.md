@@ -14,7 +14,7 @@ Thin client configuration for OpenCode. Connected to OmniRoute local gateway on 
 ├── rate-limit-fallback.json # Rate-limit failover policy (cycle mode, 8s max delay)
 ├── plugins/                 # Local plugin overrides (if any; rate-limit-fallback loaded via npm)
 ├── skills/ → ~/.config/ai/skills/   # SYMLINK — global domain skills
-└── commands/                # Slash command .md files (/multitask, /providers, /db-schema, etc.)
+└── commands/                # Slash command .md files (/multitask, /omni-health, /db-schema, etc.)
 ```
 
 ---
@@ -66,7 +66,6 @@ Custom commands registered in `opencode.json` and `~/.config/opencode/commands/`
 
 ### Quality of Life & Diagnostics
 - **`/skills`**, **`/multitask <task>`**, **`/audit-codebase`**, **`/audit-db`**
-- **`/health`**, **`/combos`**, **`/speed`**, **`/providers`** (OmniRoute telemetry)
 - **OmniRoute ops (quota-safe)**: **`/omni-health`**, **`/omni-combos`**, **`/omni-fallbacks`**, **`/omni-benchmark`**, **`/omni-mode`**, **`/omni-codex-status`**, **`/omni-dry-run`**, **`/omni-restore`**
 - **`/db-schema [table]`**, **`/clean-git`**, **`/cleanup`**, **`/debug-log`**
 
