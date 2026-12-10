@@ -97,13 +97,16 @@ if [[ -x "$SCRIPT" ]]; then
     "$SCRIPT"
     echo "Applied layout: $LAYOUT"
 
-    # Reload wallpaper and Polybar if running under X
+    # Re-apply the current wallpaper (same image, no re-randomize) and Polybar
     if [[ -n "$DISPLAY" ]]; then
         if command -v feh >/dev/null 2>&1; then
-            feh --randomize --bg-fill "$HOME/Pictures/wallpapers"/* >/dev/null 2>&1 &
+            "$HOME/.config/i3/scripts/wallpaper" apply >/dev/null 2>&1 &
         fi
-        if [[ -x "$HOME/.config/polybar/launch.sh" ]]; then
-            "$HOME/.config/polybar/launch.sh" >/dev/null 2>&1 &
+
+        # Restart Polybar and re-dock systray applets in controlled order
+        # so they don't get tiled as normal windows after a monitor/layout change.
+        if [[ -x "$HOME/.screenlayout/restart-bar-applets.sh" ]]; then
+            "$HOME/.screenlayout/restart-bar-applets.sh" >/dev/null 2>&1 &
         fi
     fi
 else

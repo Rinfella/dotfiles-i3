@@ -1,9 +1,19 @@
 #!/usr/bin/env bash
 # Launch one Polybar instance per unique active monitor offset, serialized via flock.
+#
+# Default: if Polybar is already running, do nothing (idempotent). This is what
+# i3 runs at startup — polybar survives an i3 reload/restart, so there is no
+# point rebuilding it and resetting the tray on every reload.
+# --force:  always tear down and relaunch. Used after a real screen-layout change
+# so the bar is rebuilt for the new output geometry.
 
 LOCK_FILE="${XDG_RUNTIME_DIR:-/tmp}/polybar-launch-${UID}.lock"
 exec 9>"$LOCK_FILE"
 flock 9
+
+if [[ "${1:-}" != "--force" ]] && pgrep -u "$UID" -x polybar >/dev/null; then
+  exit 0
+fi
 
 # Terminate all running Polybar instances reliably before relaunching
 polybar-msg cmd quit >/dev/null 2>&1 || true

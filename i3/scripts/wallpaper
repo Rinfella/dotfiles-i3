@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# One wallpaper, the same on every monitor.
+#
+# feh with a SINGLE image fills that image across all monitors, each cropped and
+# oriented to its own geometry (rotation included). Giving feh the whole glob is
+# what produced a different image per monitor, so we never do that here.
+#
+# Subcommands:
+#   init    set a wallpaper only if the root has none yet  -> login
+#           (an i3 reload/restart is a no-op because the root pixmap persists)
+#   random  pick a new random wallpaper and apply it        -> keybind
+#   apply   re-apply the current wallpaper                  -> after a layout change
+set -euo pipefail
+
+DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
+STATE="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper.current"
+mkdir -p "$(dirname "$STATE")" 2>/dev/null || true
+
+mapfile -t wallpapers < <(find "$DIR" -maxdepth 1 -type f -name '*.png' 2>/dev/null | sort)
+if (( ${#wallpapers[@]} == 0 )); then
+  notify-send "Wallpaper" "No PNG files in $DIR" 2>/dev/null || true
+  exit 0
+fi
+
+pick_random() { printf '%s' "${wallpapers[RANDOM % ${#wallpapers[@]}]}"; }
+
+apply() {
+  # --no-fehbg: we own the state file; don't let feh write ~/.fehbg too.
+  feh --no-fehbg --bg-fill "$1"
+}
+
+set_and_remember() { printf '%s' "$1" > "$STATE"; apply "$1"; }
+
+case "${1:-init}" in
+  init)
+    # Randomize once per login. Skip only if this session already initialized
+    # AND the root still has a pixmap (that combination means an i3 restart, not
+    # a fresh login — a display manager's stray pixmap won't block us).
+    mark="${XDG_RUNTIME_DIR:-/tmp}/wallpaper-${UID}.session"
+    if [[ -e "$mark" ]] && xprop -root _XROOTPMAP_ID 2>/dev/null | grep -q 0x; then
+      exit 0
+    fi
+    img=$(pick_random); set_and_remember "$img"; : > "$mark"
+    ;;
+  random)
+    img=$(pick_random); set_and_remember "$img"
+    notify-send "Wallpaper" "Randomized: $(basename "$img")" 2>/dev/null || true
+    ;;
+  apply)
+    if [[ -s "$STATE" && -f "$(cat "$STATE" 2>/dev/null)" ]]; then
+      apply "$(cat "$STATE")"
+    else
+      img=$(pick_random); set_and_remember "$img"
+    fi
+    ;;
+  *)
+    echo "usage: $(basename "$0") [init|random|apply]" >&2
+    exit 2
+    ;;
+esac

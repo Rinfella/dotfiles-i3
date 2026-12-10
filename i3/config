@@ -67,6 +67,9 @@ bindsym $mod+m exec --no-startup-id ~/.screenlayout/mirror.sh
 bindsym $mod+Shift+p exec --no-startup-id ~/.config/i3/scripts/screen-layout
 bindsym $mod+Shift+o exec --no-startup-id ~/.config/i3/scripts/toggle-dp-rotation
 
+# Randomize wallpaper on every monitor (same image, per-monitor crop/orientation)
+bindsym $mod+Shift+w exec --no-startup-id ~/.config/i3/scripts/wallpaper random
+
 # Bluetooth toggle 
 bindsym $mod+Shift+b exec --no-startup-id sudo rfkill toggle bluetooth && pkill -RTMIN+10 i3blocks
 # Bluetooth men
@@ -253,6 +256,13 @@ for_window [class="Pavucontrol" instance="pavucontrol"] floating enable
 for_window [class="Blueberry.py" instance="blueberry.py"] floating enable
 for_window [class="Bluetooth-sendto" instance="bluetooth-sendto"] floating enable
 
+# Polybar — dock at top, sticky across workspaces, no border, i3 reserves space below it
+for_window [class="Polybar"] floating enable, border none, move position 0 0, sticky enable
+
+# Tray-only applets: if they ever create a real window (rare fallback), float it
+# instead of tiling. Their icons live inside Polybar's tray, not as windows.
+for_window [class="Nm-applet"] floating enable, border none
+
 # Set border of floating window
 for_window [class="urxvt"] border pixel 1
 
@@ -268,24 +278,28 @@ for_window [class="urxvt"] border pixel 1
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XAUTHORITY
 
 exec --no-startup-id xrdb -merge ~/.config/X11/Xresources
-exec --no-startup-id xsettingsd
-exec --no-startup-id picom --config ~/.config/picom/picom.conf
-exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id pgrep -x xsettingsd >/dev/null || xsettingsd
+exec --no-startup-id pgrep -x picom >/dev/null || picom --config ~/.config/picom/picom.conf
+exec --no-startup-id pgrep -f '[p]olkit-gnome-authentication-agent-1' >/dev/null || /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id ~/.config/i3/scripts/autodetect-display
-# Start Polybar before tray clients so its XEmbed tray is available.
-exec_always --no-startup-id ~/.config/polybar/launch.sh
-exec_always --no-startup-id sh -c 'pkill -x nm-applet 2>/dev/null || true; sleep 2; nm-applet --sm-disable'
+
+# Polybar: idempotent (no-op if already running). It survives an i3 reload/restart,
+# so only a real screen-layout change rebuilds it (restart-bar-applets.sh --force).
+exec --no-startup-id ~/.config/polybar/launch.sh
+# Tray applets are systemd --user units; `start` is idempotent, so an i3
+# reload/restart never kills/relaunches them — no reopen, no re-tiling.
+exec --no-startup-id ~/.screenlayout/restart-systray.sh
+
 exec --no-startup-id xset s 600 dpms 0 0 800
 
-exec_always --no-startup-id autotiling
-exec_always --no-startup-id sh -c 'killall -q dunst; sleep 0.2; dunst -config ~/.config/dunst/dunstrc &'
-exec_always --no-startup-id sleep 1 && feh --randomize --bg-fill ~/Pictures/wallpapers/*
+# Guarded so an i3 restart never spawns a duplicate or re-fires side effects.
+exec --no-startup-id pgrep -f '[a]utotiling' >/dev/null || autotiling
+exec --no-startup-id pgrep -x dunst >/dev/null || dunst -config ~/.config/dunst/dunstrc
+exec --no-startup-id ~/.config/i3/scripts/wallpaper init
 
-# Optimized application startup with staggered delays (EasyEffects now managed via systemd user service)
-# exec --no-startup-id sleep 4 && easyeffects --gapplication-service
-exec --no-startup-id sleep 4 && google-chrome-stable > /dev/null 2>&1
-exec --no-startup-id sleep 4 && kdeconnectd
-exec --no-startup-id dex --autostart --environment i3 --search-paths ~/.config/autostart
+# Staggered app startup (EasyEffects is a systemd user unit, not launched here).
+exec --no-startup-id pgrep -f '[/]opt/google/chrome/chrome' >/dev/null || { sleep 4; google-chrome-stable >/dev/null 2>&1; }
+exec --no-startup-id pgrep -x kdeconnectd >/dev/null || { sleep 4; kdeconnectd; }
 
 # Ensure ALSA hardware channels are unmuted on startup
 exec --no-startup-id amixer -c Generic_1 sset Master unmute && amixer -c Generic_1 sset Headphone unmute && amixer -c Generic_1 sset Speaker unmute

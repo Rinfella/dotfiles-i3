@@ -3,7 +3,7 @@
 # CONFIGURATION
 LAYOUT_DIR="$HOME/.screenlayout"
 ROFI_THEME="$HOME/.config/rofi/screen-layout.rasi"
-WALLPAPER_CMD="feh --randomize --bg-fill $HOME/Pictures/wallpapers/*.png"
+WALLPAPER_CMD="$HOME/.config/i3/scripts/wallpaper apply"
 
 # Arrays
 declare -a file_list
@@ -110,8 +110,9 @@ fi
 target_script="${file_list[$selected_index]}"
     
 if [ -x "$target_script" ]; then
+    # The layout scripts (and autodetect-display) already refresh Polybar and
+    # re-dock the tray via restart-bar-applets.sh, so no i3 restart is needed.
     "$target_script"
     eval "$WALLPAPER_CMD"
-    i3-msg restart
     notify-send "Display Layout" "Applied: $(basename "$target_script" .sh)" -i video-display
 fi
