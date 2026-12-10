@@ -1,6 +1,7 @@
 -- 99 AI Agent Configuration
 return {
     "ThePrimeagen/99",
+    event = "VeryLazy",
     dependencies = {
         "nvim-lua/plenary.nvim",
     },

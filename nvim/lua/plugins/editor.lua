@@ -36,8 +36,12 @@ return {
     {
         "nvim-neo-tree/neo-tree.nvim",
         cmd = "Neotree",
-        dependencies = { "MunifTanjim/nui.nvim" },
+        dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
         opts = {
+            -- Fix "E95: Buffer with this name already exists": auto-session
+            -- restores a stale neo-tree buffer whose name then collides when the
+            -- tree is re-opened. This drops those broken buffers after restore.
+            auto_clean_after_session_restore = true,
             window = { width = 30 },
             filesystem = { follow_current_file = { enabled = true } },
         },
@@ -71,15 +75,24 @@ return {
         opts = {},
     },
 
-    -- Harpoon
+    -- Harpoon v2 (fast file marks)
     {
         "ThePrimeagen/harpoon",
+        branch = "harpoon2",
+        event = "VeryLazy",
         dependencies = { "nvim-lua/plenary.nvim" },
         config = function()
-            require("harpoon").setup({
-                menu = { width = 60 },
-                terminal = { autoshide = false },
-            })
+            local harpoon = require("harpoon")
+            harpoon:setup()
+            local map = vim.keymap.set
+            map("n", "<leader>a", function() harpoon:list():add() end, { desc = "Harpoon: Mark File" })
+            map("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = "Harpoon: Menu" })
+            map("n", "<leader>1", function() harpoon:list():select(1) end, { desc = "Harpoon: File 1" })
+            map("n", "<leader>2", function() harpoon:list():select(2) end, { desc = "Harpoon: File 2" })
+            map("n", "<leader>3", function() harpoon:list():select(3) end, { desc = "Harpoon: File 3" })
+            map("n", "<leader>4", function() harpoon:list():select(4) end, { desc = "Harpoon: File 4" })
+            map("n", "<leader>H", function() harpoon:list():prev() end, { desc = "Harpoon: Prev" })
+            map("n", "<leader>L", function() harpoon:list():next() end, { desc = "Harpoon: Next" })
         end,
-    }
+    },
 }

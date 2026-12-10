@@ -12,7 +12,7 @@ vim.filetype.add({
 autocmd("FileType", {
     pattern = {
         "python", "php", "blade", "lua", "html", "css", "json", "go", "rust",
-        "typescript", "javascript", "terraform", "ansible", "sql",
+        "typescript", "javascript", "terraform", "ansible", "yaml.ansible", "sql",
         "dockerfile", "yaml", "toml", "sh", "bash"
     },
     callback = function(args)
@@ -30,6 +30,7 @@ autocmd("FileType", {
             javascript = { "javascript" },
             terraform = { "terraform" },
             ansible = { "ansible" },
+            ["yaml.ansible"] = { "ansible" },
             sql = { "sql" },
             dockerfile = { "dockerfile" },
             yaml = { "yaml" },

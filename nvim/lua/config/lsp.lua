@@ -72,7 +72,7 @@ M.servers = {
         root = { ".sqls", ".git" },
     },
     dockerfile = {
-        binary = "dockerfile-language-server",
+        binary = "docker-langserver",
         args = { "--stdio" },
         root = { ".git" },
     },

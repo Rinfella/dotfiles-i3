@@ -5,6 +5,11 @@ return {
     {
         "echasnovski/mini.icons",
         version = false,
+        -- Load at startup so mock_nvim_web_devicons() is registered before any
+        -- plugin (neo-tree, telescope, …) does `require("nvim-web-devicons")`.
+        -- With lazy loading it never loaded, so that require failed.
+        lazy = false,
+        priority = 900,
         config = function()
             require("mini.icons").setup()
             require("mini.icons").mock_nvim_web_devicons()

@@ -46,3 +46,20 @@ vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_node_provider = 0
+
+-- QOL: snappier keymaps (which-key), live substitute preview, save prompt, undo dir
+opt.timeoutlen = 300
+opt.ttimeoutlen = 10
+opt.inccommand = "split"          -- live preview of :s/…/…/
+opt.confirm = true                -- ask to save instead of failing on :q
+opt.sessionoptions:append("localoptions")  -- silences auto-session warning
+vim.fn.mkdir(vim.fn.stdpath("data") .. "/undo", "p")
+
+-- Diagnostics UI (native, no plugin)
+vim.diagnostic.config({
+    virtual_text = { spacing = 2, prefix = "●" },
+    severity_sort = true,
+    float = { border = "rounded", source = true },
+    update_in_insert = false,
+    jump = { float = true },
+})
