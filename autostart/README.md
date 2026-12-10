@@ -1,7 +1,16 @@
 # Autostart (`~/.config/autostart`)
 
-XDG desktop entries launched at graphical login via `dex --autostart --environment i3 --search-paths ~/.config/autostart` in `i3/config` (scoped to `~/.config/autostart` so `/etc/xdg/autostart` doesn't double-launch `picom`, `nm-applet`, or `kdeconnectd`):
-- `elecwhat.desktop` — Starts `/usr/bin/elecwhat` (ElecWhat desktop client).
-- `Yerd.desktop` — Starts `/usr/bin/yerd-gui --autostarted`.
+No GUI-launcher entries live here anymore. Every tray/daemon app is a
+`systemd --user` unit, started idempotently at session start:
 
-*(EasyEffects is managed separately via `systemd/user/easyeffects.service`.)*
+- `elecwhat`         → `systemd/user/elecwhat.service`
+- `telegram-desktop` → `systemd/user/telegram-desktop.service`
+- `nm-applet`        → `systemd/user/nm-applet.service`
+- `easyeffects`      → `systemd/user/easyeffects.service` (enabled at login)
+
+i3 starts the tray apps via `~/.screenlayout/restart-systray.sh`, which calls
+`systemctl --user start` (a no-op when the unit is already running). That is why
+an i3 reload/restart no longer relaunches them.
+
+The old `dex --autostart` line was removed: with nothing to launch here, and
+`/etc/xdg/autostart` intentionally not sourced, it had no remaining purpose.
