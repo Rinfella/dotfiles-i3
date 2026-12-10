@@ -1,0 +1,10 @@
+[Unit]
+Description=ElecWhat WhatsApp Client (tray)
+
+[Service]
+ExecStart=/usr/bin/elecwhat
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

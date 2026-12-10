@@ -1,0 +1,10 @@
+[Unit]
+Description=NetworkManager Applet
+After=graphical.target
+
+[Service]
+ExecStart=/usr/bin/nm-applet --sm-disable
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
