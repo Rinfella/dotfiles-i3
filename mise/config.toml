@@ -10,7 +10,10 @@
 
 [tools]
 # languages / runtimes
-node   = "26"
+# node 26 stays the default. node 24 is listed explicitly so `mise prune` keeps it,
+# because omniroute's CLI/MCP is installed only under node 24 (the mise shim rejects
+# it under node 26). Do not reorder: the first entry remains the active version.
+node   = ["26", "24"]
 gradle = "9.4.1"
 go     = "latest"
 deno   = "latest"
@@ -364,3 +367,7 @@ echo "\\n=== 3. Pruning Unused Mise Tool Builds ==="
 mise prune --yes
 echo "✓ Mise clean complete."
 """
+
+[tasks.omniroute-mcp]
+description = "Run the OmniRoute MCP server under node 24 (omniroute is installed for node@24 only)"
+run = "exec mise exec node@24 -- omniroute --mcp"

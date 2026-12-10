@@ -563,7 +563,7 @@
                 "-y",
                 "@modelcontextprotocol/server-sequential-thinking"
             ],
-            "enabled": false
+            "enabled": true
         },
         "github": {
             "type": "local",
@@ -580,11 +580,14 @@
         "omniroute": {
             "type": "local",
             "command": [
-                "sh",
-                "-c",
-                "exec node \"$(npm root -g)/omniroute/bin/mcp-server.mjs\""
+                "mise",
+                "exec",
+                "node@24",
+                "--",
+                "omniroute",
+                "--mcp"
             ],
-            "enabled": false
+            "enabled": true
         },
         "context7": {
             "type": "local",
