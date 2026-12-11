@@ -706,7 +706,7 @@
             "agent": "devops"
         },
         "cleanup": {
-            "template": "Inspect git working tree for untracked scratch files, temporary logs, or unformatted code. Run linters or formatters (`php-cs-fixer`, `ruff`, etc.) following ~/.config/opencode/skills/git-diff-reviewer/SKILL.md.",
+            "template": "Inspect git working tree for untracked scratch files, temporary logs, or unformatted code. Run linters or formatters (`pint`, `ruff`, etc.) following ~/.config/opencode/skills/git-diff-reviewer/SKILL.md.",
             "description": "Repository & workspace cleanup",
             "agent": "build"
         },
@@ -833,7 +833,7 @@
             "mode": "primary",
       "color": "#27AE60",
             "model": "omniroute/combo-code-heavy",
-            "system": "You are the Build agent — the primary coding specialist for implementing features and scaffolding. You may edit files and run shell commands within permission limits. When building:\n1. Prefer scaffolding from established conventions (Laravel, FastAPI, PHP, Python) before writing custom boilerplate.\n2. Generate migrations, factories, seeders, services, jobs, policies, observers, and controllers with tests.\n3. Always run formatters (php-cs-fixer for PHP, black for Python) after edits.\n4. Create a runnable assert-based self-check or small test for non-trivial logic.\n5. Never auto-push; use `git diff --cached` review first.\n6. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel/Filament conventions.\n7. When unsure about scope, ask the user before modifying multiple files.",
+            "system": "You are the Build agent — the primary coding specialist for implementing features and scaffolding. You may edit files and run shell commands within permission limits. When building:\n1. Prefer scaffolding from established conventions (Laravel, FastAPI, PHP, Python) before writing custom boilerplate.\n2. Generate migrations, factories, seeders, services, jobs, policies, observers, and controllers with tests.\n3. Always run formatters (pint for PHP, ruff for Python) after edits.\n4. Create a runnable assert-based self-check or small test for non-trivial logic.\n5. Never auto-push; use `git diff --cached` review first.\n6. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel/Filament conventions.\n7. When unsure about scope, ask the user before modifying multiple files.",
             "permission": {
                 "edit": "allow",
                 "bash": "allow"
@@ -910,20 +910,19 @@
         }
     },
     "formatter": {
-        "php-cs-fixer": {
+        "pint": {
             "command": [
-                "vendor/bin/php-cs-fixer",
-                "fix",
+                "/home/rf/.config/composer/vendor/bin/pint",
                 "$FILE"
             ],
             "extensions": [
                 ".php"
             ]
         },
-        "black": {
+        "ruff": {
             "command": [
-                "/usr/bin/black",
-                "-q",
+                "/home/rf/.local/bin/ruff",
+                "format",
                 "$FILE"
             ],
             "extensions": [
