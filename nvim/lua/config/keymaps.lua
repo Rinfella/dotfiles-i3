@@ -34,6 +34,11 @@ map("n", "<leader>xL", "<cmd>Trouble loclist toggle<cr>", { desc = "Location Lis
 map("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Previous Diagnostic" })
 map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next Diagnostic" })
 
+-- Inlay hints (name/type hints inline) — native LSP
+map("n", "<leader>uh", function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle Inlay Hints" })
+
 -- Fast Quickfix & Location List Navigation
 map("n", "[q", "<cmd>cprev<cr>", { desc = "Previous Quickfix Item" })
 map("n", "]q", "<cmd>cnext<cr>", { desc = "Next Quickfix Item" })

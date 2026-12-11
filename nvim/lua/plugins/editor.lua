@@ -58,7 +58,21 @@ return {
     {
         "folke/which-key.nvim",
         event = "VeryLazy",
-        opts = {},
+        opts = {
+            spec = {
+                { "<leader>f", group = "Find" },
+                { "<leader>g", group = "Git" },
+                { "<leader>x", group = "Trouble" },
+                { "<leader>n", group = "Notes (Obsidian)" },
+                { "<leader>t", group = "Terminal" },
+                { "<leader>c", group = "Code" },
+                { "<leader>9", group = "99 (AI)" },
+                { "<leader>m", group = "Markdown" },
+            },
+        },
+        keys = {
+            { "<leader>?", function() require("which-key").show({ global = false }) end, desc = "Buffer Local Keymaps" },
+        },
     },
 
     -- Autopairs
