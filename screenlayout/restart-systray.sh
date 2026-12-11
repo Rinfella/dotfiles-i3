@@ -18,6 +18,10 @@ set -euo pipefail
 # Make sure the (possibly new) unit files are visible to the user manager.
 systemctl --user daemon-reload 2>/dev/null || true
 
+# Clear "start-limit-hit"/failed state from a previous crash-loop (e.g. the bar
+# was down) so `start` below can actually revive the applet instead of refusing.
+systemctl --user reset-failed elecwhat telegram-desktop nm-applet easyeffects 2>/dev/null || true
+
 start() { systemctl --user start "$1" 2>/dev/null || true; }
 
 start elecwhat;         sleep 0.4

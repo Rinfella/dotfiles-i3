@@ -70,6 +70,9 @@ bindsym $mod+Shift+o exec --no-startup-id ~/.config/i3/scripts/toggle-dp-rotatio
 # Randomize wallpaper on every monitor (same image, per-monitor crop/orientation)
 bindsym $mod+Shift+w exec --no-startup-id ~/.config/i3/scripts/wallpaper random
 
+# Restart the bar (force rebuild) — recovers a dead/frozen Polybar and re-docks tray
+bindsym $mod+Ctrl+b exec --no-startup-id ~/.config/polybar/launch.sh --force
+
 # Bluetooth toggle 
 bindsym $mod+Shift+b exec --no-startup-id sudo rfkill toggle bluetooth && pkill -RTMIN+10 i3blocks
 # Bluetooth men
