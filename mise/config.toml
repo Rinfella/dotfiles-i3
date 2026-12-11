@@ -2,7 +2,7 @@
 # mise global config: runtimes, dotfiles, and tasks
 # See: https://mise.jdx.dev
 #
-# Symlinked to ~/.config/mise/config.toml via deploy.sh (legacy) or mise dot apply
+# Symlinked to ~/.config/mise/config.toml via mise dot apply
 #
 # Runtimes
 # python left as system pacman (too many system dependents)
