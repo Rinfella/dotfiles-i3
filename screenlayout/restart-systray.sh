@@ -28,3 +28,8 @@ start elecwhat;         sleep 0.4
 start easyeffects;      sleep 0.4
 start telegram-desktop; sleep 0.4
 start nm-applet
+
+# EasyEffects runs as a headless systemd service (audio processing). Launch the
+# GUI with --hide-window so its systray icon appears without opening the main
+# window — it connects to the already-running service via D-Bus.
+nohup easyeffects --hide-window >/dev/null 2>&1 || true
