@@ -556,90 +556,57 @@
         "reserved": 20000
     },
     "mcp": {
-        "sequential-thinking": {
-            "type": "local",
-            "command": [
-                "npx",
-                "-y",
-                "@modelcontextprotocol/server-sequential-thinking"
-            ],
-            "enabled": true
+        "timeout": {
+            "startup": 45000
         },
-        "github": {
-            "type": "local",
-            "command": [
-                "npx",
-                "-y",
-                "@modelcontextprotocol/server-github"
-            ],
-            "enabled": true,
-            "environment": {
-                "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}"
+        "servers": {
+            "sequential-thinking": {
+                "type": "local",
+                "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+                "protocol": "legacy"
+            },
+            "github": {
+                "type": "local",
+                "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+                "environment": {
+                    "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}"
+                },
+                "protocol": "legacy"
+            },
+            "omniroute": {
+                "type": "local",
+                "command": ["mise", "exec", "node@24", "--", "omniroute", "--mcp"]
+            },
+            "context7": {
+                "type": "local",
+                "command": ["npx", "-y", "@upstash/context7-mcp"],
+                "environment": {
+                    "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+                },
+                "protocol": "legacy"
+            },
+            "firecrawl": {
+                "type": "local",
+                "command": ["npx", "-y", "firecrawl-mcp@2"],
+                "environment": {
+                    "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}",
+                    "FIRECRAWL_API_URL": "https://api.firecrawl.dev/v2"
+                },
+                "protocol": "legacy"
+            },
+            "yerd": {
+                "type": "local",
+                "command": ["yerd", "mcp"]
+            },
+            "tabularis": {
+                "type": "local",
+                "command": ["/usr/bin/tabularis", "--mcp"]
+            },
+            "filesystem": {
+                "type": "local",
+                "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem@latest", "/home/rf/.config/doti3", "--read-only"],
+                "protocol": "legacy"
             }
-        },
-        "omniroute": {
-            "type": "local",
-            "command": [
-                "mise",
-                "exec",
-                "node@24",
-                "--",
-                "omniroute",
-                "--mcp"
-            ],
-            "enabled": true
-        },
-        "context7": {
-            "type": "local",
-            "command": [
-                "npx",
-                "-y",
-                "@upstash/context7-mcp"
-            ],
-            "enabled": true,
-            "environment": {
-                "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
-            }
-        },
-        "firecrawl": {
-            "type": "local",
-            "command": [
-                "npx",
-                "-y",
-                "firecrawl-mcp@2"
-            ],
-            "enabled": true,
-            "environment": {
-                "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}",
-                "FIRECRAWL_API_URL": "https://api.firecrawl.dev/v2"
-            }
-        },
-        "yerd": {
-            "type": "local",
-            "command": [
-                "yerd",
-                "mcp"
-            ],
-            "enabled": true
-        },
-        "tabularis": {
-            "type": "local",
-            "command": [
-                "/usr/bin/tabularis",
-                "--mcp"
-            ],
-            "enabled": true
-        },
-        "filesystem": {
-            "type": "local",
-            "command": [
-                "npx",
-                "-y",
-                "@modelcontextprotocol/server-filesystem@latest",
-                "/home/rf/.config/doti3",
-                "--read-only"
-            ],
-            "enabled": true
         }
     },
     "command": {
