@@ -80,3 +80,6 @@ omniroute/server/
 omniroute/supervisor/
 omniroute/cloudflared/
 omniroute/*.pid
+
+# EasyEffects runtime state (regenerated every session)
+easyeffects/db/
