@@ -34,6 +34,10 @@ export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
 # Mise shims (highest priority for CLI tools & runtimes)
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
+# npm global prefix bin (npmrc sets prefix=$XDG_DATA_HOME/npm). Without this,
+# globally installed npm CLIs are shadowed by stale copies in node installs.
+export PATH="$HOME/.local/share/npm/bin:$PATH"
+
 # Composer global
 export PATH="$HOME/bin:$HOME/.config/composer/vendor/bin:$PATH"
 
