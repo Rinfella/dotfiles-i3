@@ -1,0 +1,4 @@
+[tools]
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"

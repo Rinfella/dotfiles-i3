@@ -11,9 +11,26 @@ vim.filetype.add({
 -- 1. Native LSP Start (Replaces lspconfig)
 autocmd("FileType", {
     pattern = {
-        "python", "php", "blade", "lua", "html", "css", "json", "go", "rust",
-        "typescript", "javascript", "terraform", "ansible", "yaml.ansible", "sql",
-        "dockerfile", "yaml", "toml", "sh", "bash"
+        "python",
+        "php",
+        "blade",
+        "lua",
+        "html",
+        "css",
+        "json",
+        "go",
+        "rust",
+        "typescript",
+        "javascript",
+        "terraform",
+        "ansible",
+        "yaml.ansible",
+        "sql",
+        "dockerfile",
+        "yaml",
+        "toml",
+        "sh",
+        "bash",
     },
     callback = function(args)
         local ft_map = {
@@ -40,7 +57,9 @@ autocmd("FileType", {
         }
         local servers = ft_map[args.match]
         if servers then
-            for _, server in ipairs(servers) do lsp.start(server) end
+            for _, server in ipairs(servers) do
+                lsp.start(server)
+            end
         end
     end,
 })
@@ -70,16 +89,30 @@ autocmd("LspAttach", {
 
 -- 4. Yank Highlight
 autocmd("TextYankPost", {
-    callback = function() vim.hl.on_yank() end,
+    callback = function()
+        vim.hl.on_yank()
+    end,
 })
 
 -- Autocmd for opening directory as `nvim .` using telescope file browser
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()
+        local alpha = require("alpha")
+        local dashboard = require("alpha.themes.dashboard")
         local arg = vim.fn.argv()[1]
+        local bufs = vim.api.nvim_list_bufs()
+        local bufs_loaded = 0
+        for _, b in ipairs(bufs) do
+            if vim.api.nvim_buf_is_loaded(b) then
+                bufs_loaded = bufs_loaded + 1
+            end
+        end
+
         if arg and vim.fn.isdirectory(arg) == 1 then
             vim.cmd.cd(arg)
             require("telescope").extensions.file_browser.file_browser({ path = arg })
+        elseif bufs_loaded == 1 and vim.fn.argc() == 0 then
+            alpha.setup(dashboard.config)
         end
 
         vim.defer_fn(function()

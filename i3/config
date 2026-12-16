@@ -291,12 +291,17 @@ exec --no-startup-id ~/.config/i3/scripts/autodetect-display
 exec --no-startup-id ~/.config/polybar/launch.sh
 # Tray applets are systemd --user units; `start` is idempotent, so an i3
 # reload/restart never kills/relaunches them — no reopen, no re-tiling.
-exec --no-startup-id ~/.screenlayout/restart-systray.sh
 
 exec --no-startup-id xset s 600 dpms 0 0 800
 
 # Guarded so an i3 restart never spawns a duplicate or re-fires side effects.
-exec --no-startup-id pgrep -f '[a]utotiling' >/dev/null || autotiling
+# Removed autotiling from i3 config; now managed by systemd user service.
+# You can check status with: systemctl --user status autotiling
+# Enable on login with: systemctl --user enable autotiling
+# Start manually with: systemctl --user start autotiling
+# Stop with: systemctl --user stop autotiling
+# upgrade path for improved reliability.
+# exec --no-startup-id pgrep -f '[a]utotiling' >/dev/null || { until i3-msg -t get_workspaces >/dev/null 2>&1; do sleep 0.1; done; autotiling; }
 exec --no-startup-id pgrep -x dunst >/dev/null || dunst -config ~/.config/dunst/dunstrc
 exec --no-startup-id ~/.config/i3/scripts/wallpaper init
 

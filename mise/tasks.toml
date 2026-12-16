@@ -22,3 +22,9 @@ run = [
   "mise cache clean",
   "rm -rf ~/.cache/zsh/starship.zsh ~/.cache/zsh/atuin.zsh ~/.cache/zsh/zoxide.zsh ~/.cache/zsh/direnv.zsh"
 ]
+
+[tasks.health]
+description = "Read-only cross-component health audit (dotfiles-doctor)"
+run = [
+  "~/.config/doti3/dotfiles-doctor.sh"
+]

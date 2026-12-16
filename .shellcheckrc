@@ -1,0 +1,3 @@
+# shellcheck exclude=SC1090,SC1091
+# SC1090/SC1091 are about source/dot files which may be dynamically loaded
+# We allow dynamic imports so these warnings are false positives in dotfiles context

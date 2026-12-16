@@ -68,6 +68,13 @@ systemd/user/timers.target.wants/
 *.log
 **/*.log
 
+# Generic temp/cache
+.cache/
+*.tmp
+*.temp
+*.nvimsession
+nvim/session/
+
 # OmniRoute runtime data and credentials; keep scripts/docs/config templates trackable
 omniroute/.env*
 omniroute/storage.sqlite*
