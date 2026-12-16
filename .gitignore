@@ -90,3 +90,4 @@ omniroute/*.pid
 
 # EasyEffects runtime state (regenerated every session)
 easyeffects/db/
+easyeffects/autoload/
