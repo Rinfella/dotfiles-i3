@@ -97,17 +97,10 @@ if [[ -x "$SCRIPT" ]]; then
     "$SCRIPT"
     echo "Applied layout: $LAYOUT"
 
-    # Re-apply the current wallpaper (same image, no re-randomize) and Polybar
-    if [[ -n "$DISPLAY" ]]; then
-        if command -v feh >/dev/null 2>&1; then
-            "$HOME/.config/i3/scripts/wallpaper" apply >/dev/null 2>&1 &
-        fi
-
-        # Restart Polybar and re-dock systray applets in controlled order
-        # so they don't get tiled as normal windows after a monitor/layout change.
-        if [[ -x "$HOME/.screenlayout/restart-bar-applets.sh" ]]; then
-            "$HOME/.screenlayout/restart-bar-applets.sh" >/dev/null 2>&1 &
-        fi
+    # Re-apply the current wallpaper (same image, no re-randomize).
+    # Polybar+tray restart is owned by screenlayout.sh to avoid a second kill race.
+    if [[ -n "$DISPLAY" ]] && command -v feh >/dev/null 2>&1; then
+        "$HOME/.config/i3/scripts/wallpaper" apply >/dev/null 2>&1 & disown || true
     fi
 else
     echo "Error: Layout script not found or not executable: $SCRIPT"

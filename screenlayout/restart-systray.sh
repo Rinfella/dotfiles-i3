@@ -5,7 +5,7 @@
 # appears leftmost. We start them in the target sequence so the initial order is
 # reproducible. Order (L -> R):
 #   1. elecwhat    (WhatsApp client)
-#   2. EasyEffects (audio processor)
+#   2. EasyEffects (audio processor, background service + systray only)
 #   3. telegram
 #   4. nm-applet   (rightmost)
 #
@@ -24,12 +24,10 @@ systemctl --user reset-failed elecwhat telegram-desktop nm-applet easyeffects 2>
 
 start() { systemctl --user start "$1" 2>/dev/null || true; }
 
-start elecwhat;         sleep 0.4
-start easyeffects;      sleep 0.4
-start telegram-desktop; sleep 0.4
+start elecwhat
+sleep 0.4
+start easyeffects
+sleep 0.4
+start telegram-desktop
+sleep 0.4
 start nm-applet
-
-# EasyEffects runs as a headless systemd service (audio processing). Launch the
-# GUI with --hide-window so its systray icon appears without opening the main
-# window — it connects to the already-running service via D-Bus.
-nohup easyeffects --hide-window >/dev/null 2>&1 || true
