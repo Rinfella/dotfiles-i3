@@ -127,6 +127,7 @@ check_exec "$DOTFILES_ROOT/i3/scripts/wallpaper"
 check_exec "$HOME/.screenlayout/screenlayout.sh"
 check_exec "$HOME/.screenlayout/restart-bar-applets.sh"
 check_exec "$DOTFILES_ROOT/logrotate/verify-omniroute-backups.sh"
+check_exec "$DOTFILES_ROOT/omniroute/verify-model-config.sh"
 check_exec "$DOTFILES_ROOT/systemd/user-health-check.sh"
 check_exec "$DOTFILES_ROOT/dotfiles-mcp/dotfiles_mcp.py"
 

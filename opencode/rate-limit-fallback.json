@@ -20,6 +20,18 @@
     {
       "providerID": "omniroute",
       "modelID": "combo-fast-chat"
+    },
+    {
+      "providerID": "omniroute",
+      "modelID": "combo-all-providers"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "nemotron-3.5-super-vl-free"
+    },
+    {
+      "providerID": "opencode",
+      "modelID": "nemotron-3.5-lightning-free"
     }
   ],
   "retryPolicy": {

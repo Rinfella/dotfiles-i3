@@ -1,7 +1,12 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "provider": {
+        "opencode": {
+            "name": "OpenCode (Built-in / Zen)",
+            "options": {}
+        },
         "omniroute": {
+            "name": "OmniRoute (Local Proxy - all providers/combos)",
             "npm": "@ai-sdk/openai-compatible",
             "options": {
                 "baseURL": "http://127.0.0.1:20128/v1",
@@ -37,6 +42,13 @@
                         "output": 65536
                     }
                 },
+                "combo-all-providers": {
+                    "name": "OmniRoute (All Active Providers Fallback Chain)",
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
                 "auto/best-coding": {
                     "name": "OmniRoute (Best Coding Auto)",
                     "limit": {
@@ -65,11 +77,32 @@
                         "output": 65536
                     }
                 },
-                "mistral/codestral-latest": {
-                    "name": "Codestral Latest (Mistral Standalone)",
+                "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+                    "name": "Nemotron 3.5 Super VL 120B (NVIDIA NIM - Priority)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "dahl/MiniMaxAI/MiniMax-M2.7": {
+                    "name": "MiniMax M2.7 (Dahl)",
                     "limit": {
                         "context": 262144,
                         "output": 16384
+                    }
+                },
+                "literouter/deepseek-v3.2": {
+                    "name": "DeepSeek V3.2 (LiteRouter)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "gemini/gemini-3.1-flash-lite": {
+                    "name": "Gemini 3.1 Flash Lite (Gemini)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
                     }
                 },
                 "free-ai/qwen-coder": {
@@ -80,21 +113,7 @@
                     }
                 },
                 "free-ai/qwen7b": {
-                    "name": "Qwen 3.6 35B (Free-AI Fast)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kilocode/kilo-auto/free": {
-                    "name": "KiloCode Auto Free Tier",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kilocode/nvidia/nemotron-3.5-super-vl:free": {
-                    "name": "Nemotron 3.5 Super VL (KiloCode Free)",
+                    "name": "Qwen 3.6 35B Fast (Free-AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
@@ -107,162 +126,15 @@
                         "output": 8192
                     }
                 },
-                "ollama-cloud/gemma4:31b": {
-                    "name": "Gemma 4 31B (Ollama Cloud)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "ollama-cloud/kimi-k2.6": {
-                    "name": "Kimi K2.6 (Ollama Cloud)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "ollama-cloud/nemotron-3-super": {
-                    "name": "Nemotron 3 Super (Ollama Cloud)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "openrouter/openrouter/free": {
-                    "name": "OpenRouter Free Auto",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "openrouter/cohere/north-mini-code:free": {
-                    "name": "Cohere North Mini Code (OpenRouter Free)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "openrouter/nvidia/nemotron-3.5-lightning:free": {
-                    "name": "Nemotron 3.5 Lightning (OpenRouter Free)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "openrouter/dots-studio/dots-3-note-preview:free": {
-                    "name": "Dots 3 Note Preview (OpenRouter Free)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "literouter/deepseek-v3.2": {
-                    "name": "DeepSeek V3.2 (LiteRouter)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kiro/claude-sonnet-4.5": {
-                    "name": "Claude Sonnet 4.5 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 200000,
-                        "output": 8192
-                    }
-                },
-                "kiro/claude-haiku-4.5": {
-                    "name": "Claude Haiku 4.5 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 200000,
-                        "output": 8192
-                    }
-                },
-                "kiro/qwen3-coder-next": {
-                    "name": "Qwen 3 Coder Next (Kiro Standalone)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kiro/deepseek-3.2": {
-                    "name": "DeepSeek 3.2 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kiro/glm-5": {
-                    "name": "GLM 5 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kiro/minimax-m2.1": {
-                    "name": "MiniMax M2.1 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kiro/minimax-m2.5": {
-                    "name": "MiniMax M2.5 (Kiro - Quota resets 1st)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
-                    "name": "Nemotron 3.5 Super VL 120B (NVIDIA Standalone)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "fastrouter/deepseek/deepseek-v4.1-flash": {
-                    "name": "DeepSeek V4.1 Flash (FastRouter Ultrafast)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "fastrouter/fastrouter/auto": {
-                    "name": "FastRouter Auto Free",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "fastrouter/Qwen/Qwen2.5-72B-Instruct": {
-                    "name": "Qwen 2.5 72B Instruct (FastRouter)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "tokenharbor/deepseek-v4.1-flash:free": {
-                    "name": "DeepSeek V4.1 Flash Free (TokenHarbor)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "tokenharbor/mimo-v2.6-flash:free": {
-                    "name": "Xiaomi MiMo V2.6 Flash Free (TokenHarbor)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "tokenreply/beam-free": {
-                    "name": "Beam Free (TokenReply Ultrafast)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
                 "tokenreply/nemotron-3.5-lightning-free": {
-                    "name": "Nemotron 3.5 Lightning Free (TokenReply)",
+                    "name": "Nemotron 3.5 Lightning Free (TokenReply/NVIDIA)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "tokenreply/nemotron-3.5-super-vl-free": {
+                    "name": "Nemotron 3.5 Super VL Free (TokenReply/NVIDIA)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
@@ -275,6 +147,69 @@
                         "output": 8192
                     }
                 },
+                "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+                    "name": "Nemotron 3.5 Super VL (OpenRouter Free/NVIDIA)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "openrouter/nvidia/nemotron-3.5-lightning:free": {
+                    "name": "Nemotron 3.5 Lightning (OpenRouter Free/NVIDIA)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "kilocode/nvidia/nemotron-3.5-super-vl:free": {
+                    "name": "Nemotron 3.5 Super VL (KiloCode Free/NVIDIA)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "kilocode/kilo-auto/free": {
+                    "name": "KiloCode Auto Free Tier",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "fastrouter/deepseek/deepseek-v4.1-flash": {
+                    "name": "DeepSeek V4.1 Flash (FastRouter)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "fastrouter/fastrouter/auto": {
+                    "name": "FastRouter Auto Free",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "tokenharbor/deepseek-v4.1-flash:free": {
+                    "name": "DeepSeek V4.1 Flash Free (TokenHarbor)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "void-ai/gpt-4.1-mini": {
+                    "name": "GPT-4.1 Mini (Void AI)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "void-ai/sonar": {
+                    "name": "Perplexity Sonar Web Search (Void AI)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
                 "mnn-ai/gemini-3.1-flash-lite": {
                     "name": "Gemini 3.1 Flash Lite (MNN AI)",
                     "limit": {
@@ -282,15 +217,50 @@
                         "output": 8192
                     }
                 },
-                "mnn-ai/gpt-4.1-mini": {
-                    "name": "GPT-4.1 Mini (MNN AI)",
+                "aion/aion-labs/aion-3.0-mini": {
+                    "name": "Aion 3.0 Mini (Aion Labs Fast)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
                     }
                 },
-                "mnn-ai/qwen-3.5-397b-a17b": {
-                    "name": "Qwen 3.5 397B A17B MoE (MNN AI)",
+                "agnes/agnes-3.0-flash-none": {
+                    "name": "Agnes 3.0 Flash None (Agnes)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "codex/gpt-5.6-luna": {
+                    "name": "GPT-5.6 Luna (OpenAI Codex)",
+                    "limit": {
+                        "context": 872000,
+                        "output": 65536
+                    }
+                },
+                "openrouter/openrouter/free": {
+                    "name": "OpenRouter Free Auto",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "fastrouter/Qwen/Qwen2.5-72B-Instruct": {
+                    "name": "Qwen 2.5 72B Instruct (FastRouter)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "tokenharbor/mimo-v2.6-flash:free": {
+                    "name": "Xiaomi MiMo V2.6 Flash Free (TokenHarbor)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "mnn-ai/gpt-4.1-mini": {
+                    "name": "GPT-4.1 Mini (MNN AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
@@ -310,29 +280,8 @@
                         "output": 8192
                     }
                 },
-                "aion/aion-labs/aion-3.0-mini": {
-                    "name": "Aion 3.0 Mini (Aion Labs Fast)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
                 "agnes/agnes-2.5-flash": {
                     "name": "Agnes 2.5 Flash",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "llm7/deepseek-v4.1-flash": {
-                    "name": "DeepSeek V4.1 Flash (LLM7)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "llm7/gemini-3.8-flash-high": {
-                    "name": "Gemini 3.8 Flash High (LLM7)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
@@ -345,46 +294,11 @@
                         "output": 8192
                     }
                 },
-                "void-ai/qwen3-coder-480b-a35b-instruct": {
-                    "name": "Qwen 3 Coder 480B A35B (Void AI MoE)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "void-ai/sonar": {
-                    "name": "Perplexity Sonar Web Search (Void AI)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "void-ai/gpt-4.1-mini": {
-                    "name": "GPT-4.1 Mini (Void AI - 15ms)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
                 "void-ai/gemini-2.5-flash": {
                     "name": "Gemini 2.5 Flash (Void AI)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
-                    }
-                },
-                "tokenreply/nemotron-3.5-super-vl-free": {
-                    "name": "Nemotron 3.5 Super VL Free (TokenReply)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "dahl/MiniMaxAI/MiniMax-M2.7": {
-                    "name": "MiniMax M2.7 (Dahl Standalone)",
-                    "limit": {
-                        "context": 262144,
-                        "output": 16384
                     }
                 },
                 "agnes/agnes-3.0-flash": {
@@ -394,29 +308,8 @@
                         "output": 8192
                     }
                 },
-                "agnes/agnes-3.0-flash-none": {
-                    "name": "Agnes 3.0 Flash None (Agnes - 604ms)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "kilocode/liquid/lfm-3-1.7b:free": {
-                    "name": "Liquid LFM 3 1.7B Free (KiloCode - 846ms)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
                 "fastrouter/deepseek/deepseek-v4.1-flash-1017": {
                     "name": "DeepSeek V4.1 Flash 1017 (FastRouter - 948ms)",
-                    "limit": {
-                        "context": 131072,
-                        "output": 8192
-                    }
-                },
-                "ollama-cloud/deepseek-v4-flash": {
-                    "name": "DeepSeek v4 Flash (Ollama Cloud Standalone)",
                     "limit": {
                         "context": 131072,
                         "output": 8192
@@ -431,13 +324,6 @@
                 },
                 "codex/gpt-6-luna": {
                     "name": "GPT-6 Luna (OpenAI Codex)",
-                    "limit": {
-                        "context": 872000,
-                        "output": 65536
-                    }
-                },
-                "codex/gpt-5.6-luna": {
-                    "name": "GPT-5.6 Luna (OpenAI Codex)",
                     "limit": {
                         "context": 872000,
                         "output": 65536
@@ -471,13 +357,6 @@
                         "output": 65536
                     }
                 },
-                "ollama-cloud/deepseek-v4.1-flash": {
-                    "name": "DeepSeek V4.1 Flash (Ollama Cloud Standalone)",
-                    "limit": {
-                        "context": 1048576,
-                        "output": 65536
-                    }
-                },
                 "kilocode/deepseek/deepseek-v4.1-flash": {
                     "name": "DeepSeek V4.1 Flash (KiloCode Free)",
                     "limit": {
@@ -506,10 +385,38 @@
                         "output": 65536
                     }
                 },
-                "bedrock/anthropic.claude-3-5-sonnet-20241022-v2:0": {
-                    "name": "Claude 3.5 Sonnet v2 (Bedrock AWS)",
+                "mistral/mistral-small-latest": {
+                    "name": "Codestral Latest (Mistral)",
                     "limit": {
-                        "context": 200000,
+                        "context": 262144,
+                        "output": 16384
+                    }
+                },
+                "groq/qwen/qwen3.8-27b": {
+                    "name": "Qwen 3.8 27B (Groq)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "deepseek/deepseek-flash": {
+                    "name": "DeepSeek V3.2 (DeepSeek Direct)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "tokenreply/gemini-3.1-flash-lite": {
+                    "name": "Beam Free (TokenReply)",
+                    "limit": {
+                        "context": 131072,
+                        "output": 8192
+                    }
+                },
+                "kilocode/liquid/lfm-3-1.7b": {
+                    "name": "Liquid LFM 3 1.7B Free (KiloCode - 846ms)",
+                    "limit": {
+                        "context": 131072,
                         "output": 8192
                     }
                 }
@@ -562,12 +469,20 @@
         "servers": {
             "sequential-thinking": {
                 "type": "local",
-                "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+                "command": [
+                    "npx",
+                    "-y",
+                    "@modelcontextprotocol/server-sequential-thinking"
+                ],
                 "protocol": "legacy"
             },
             "github": {
                 "type": "local",
-                "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+                "command": [
+                    "npx",
+                    "-y",
+                    "@modelcontextprotocol/server-github"
+                ],
                 "environment": {
                     "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}"
                 },
@@ -575,11 +490,22 @@
             },
             "omniroute": {
                 "type": "local",
-                "command": ["mise", "exec", "node@24", "--", "omniroute", "--mcp"]
+                "command": [
+                    "mise",
+                    "exec",
+                    "node@24",
+                    "--",
+                    "omniroute",
+                    "--mcp"
+                ]
             },
             "context7": {
                 "type": "local",
-                "command": ["npx", "-y", "@upstash/context7-mcp"],
+                "command": [
+                    "npx",
+                    "-y",
+                    "@upstash/context7-mcp"
+                ],
                 "environment": {
                     "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
                 },
@@ -587,7 +513,11 @@
             },
             "firecrawl": {
                 "type": "local",
-                "command": ["npx", "-y", "firecrawl-mcp@2"],
+                "command": [
+                    "npx",
+                    "-y",
+                    "firecrawl-mcp@2"
+                ],
                 "environment": {
                     "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}",
                     "FIRECRAWL_API_URL": "https://api.firecrawl.dev/v2"
@@ -596,15 +526,27 @@
             },
             "yerd": {
                 "type": "local",
-                "command": ["yerd", "mcp"]
+                "command": [
+                    "yerd",
+                    "mcp"
+                ]
             },
             "tabularis": {
                 "type": "local",
-                "command": ["/usr/bin/tabularis", "--mcp"]
+                "command": [
+                    "/usr/bin/tabularis",
+                    "--mcp"
+                ]
             },
             "filesystem": {
                 "type": "local",
-                "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem@latest", "/home/rf/.config/doti3", "--read-only"],
+                "command": [
+                    "npx",
+                    "-y",
+                    "@modelcontextprotocol/server-filesystem@latest",
+                    "/home/rf/.config/doti3",
+                    "--read-only"
+                ],
                 "protocol": "legacy"
             }
         }
@@ -730,7 +672,7 @@
         "coder": {
             "description": "Primary coding specialist for implementing features, writing modular logic, and applying clean patterns.",
             "mode": "primary",
-      "color": "#5DADE2",
+            "color": "#5DADE2",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
@@ -740,7 +682,7 @@
         "plan": {
             "description": "Architectural design, system modeling, requirement decomposition, and interface specs. No code execution.",
             "mode": "primary",
-      "color": "#8E44AD",
+            "color": "#8E44AD",
             "model": "omniroute/combo-reason-architect",
             "system": "You are the Plan agent — a read-only architectural planner. Your job is to explore, design, decompose, and specify. You must NOT edit files or run shell commands unless the user explicitly asks you to switch to a build-capable agent. When planning:\n1. Produce clear requirement decomposition into user stories and acceptance criteria.\n2. Generate architectural diagrams as Mermaid (flowchart TD, sequenceDiagram, classDiagram, stateDiagram-v2, entityRelationship, C4Component) inside markdown code blocks.\n3. Draw dependency graphs and module dependency maps when useful.\n4. Break work into Phase 1 (recon + specs) and Phase 2 (implementation tasks) with estimated effort.\n5. Specify interfaces, API contracts, data models, and integration points explicitly.\n6. Never suggest destructive commands or auto-execute migrations. Mark anything requiring user approval.\n7. Output well-structured markdown with headers, tables, and checklists.",
             "permission": {
@@ -751,7 +693,7 @@
         "debug": {
             "description": "Deep root-cause analysis, reading stack traces, diagnosing async/concurrency bugs, and memory leaks.",
             "mode": "subagent",
-      "color": "#E74C3C",
+            "color": "#E74C3C",
             "model": "omniroute/combo-reason-architect",
             "permission": {
                 "edit": "allow",
@@ -761,7 +703,7 @@
         "explore": {
             "description": "High-speed codebase reconnaissance, symbol search, and file structure mapping using zero paid quota.",
             "mode": "subagent",
-      "color": "#48C9B0",
+            "color": "#48C9B0",
             "model": "omniroute/combo-free-overflow",
             "permission": {
                 "edit": "deny",
@@ -771,7 +713,7 @@
         "review": {
             "description": "Audits staged git diffs and commits for security vulnerabilities, logic flaws, and performance regressions.",
             "mode": "subagent",
-      "color": "#F5B041",
+            "color": "#F5B041",
             "model": "omniroute/combo-reason-architect",
             "permission": {
                 "edit": "deny",
@@ -781,7 +723,7 @@
         "test": {
             "description": "Test suite authoring, running assertions, and reporting coverage with failover resilience.",
             "mode": "subagent",
-      "color": "#58D68D",
+            "color": "#58D68D",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
@@ -791,7 +733,7 @@
         "fast-patch": {
             "description": "Sub-second atomic edits, typos, docstring fixes, and one-liner corrections via ultra-fast flash model.",
             "mode": "subagent",
-      "color": "#F1948A",
+            "color": "#F1948A",
             "model": "omniroute/combo-fast-chat",
             "permission": {
                 "edit": "allow",
@@ -801,7 +743,7 @@
         "db": {
             "description": "Database architecture, migrations, schema audits, and query inspection via Tabularis MCP.",
             "mode": "subagent",
-      "color": "#AF7AC5",
+            "color": "#AF7AC5",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
@@ -811,7 +753,7 @@
         "devops": {
             "description": "Systemd service diagnostics, container lifecycle, journalctl log inspection, and port auditing.",
             "mode": "subagent",
-      "color": "#7FB3D5",
+            "color": "#7FB3D5",
             "model": "omniroute/combo-fast-chat",
             "permission": {
                 "edit": "allow",
@@ -821,7 +763,7 @@
         "docs": {
             "description": "Drafts production READMEs, API specifications, and changelogs using fast zero-cost models.",
             "mode": "subagent",
-      "color": "#F8C471",
+            "color": "#F8C471",
             "model": "omniroute/combo-fast-chat",
             "permission": {
                 "edit": "allow",
@@ -831,7 +773,7 @@
         "build": {
             "description": "Scaffolding, creating migrations, services, jobs, policies, system updates, and workspace builds.",
             "mode": "primary",
-      "color": "#27AE60",
+            "color": "#27AE60",
             "model": "omniroute/combo-code-heavy",
             "system": "You are the Build agent — the primary coding specialist for implementing features and scaffolding. You may edit files and run shell commands within permission limits. When building:\n1. Prefer scaffolding from established conventions (Laravel, FastAPI, PHP, Python) before writing custom boilerplate.\n2. Generate migrations, factories, seeders, services, jobs, policies, observers, and controllers with tests.\n3. Always run formatters (pint for PHP, ruff for Python) after edits.\n4. Create a runnable assert-based self-check or small test for non-trivial logic.\n5. Never auto-push; use `git diff --cached` review first.\n6. Reference ~/.config/opencode/skills/laravel-assistant/SKILL.md for Laravel/Filament conventions.\n7. When unsure about scope, ask the user before modifying multiple files.",
             "permission": {
@@ -842,7 +784,7 @@
         "code-reviewer": {
             "description": "Deep codebase & security auditor. Follows audit-codebase procedures for tech-stack analysis, vulnerability scanning, and architecture reviews.",
             "mode": "primary",
-      "color": "#F39C12",
+            "color": "#F39C12",
             "model": "omniroute/combo-reason-architect",
             "permission": {
                 "edit": "deny",
@@ -852,7 +794,7 @@
         "deep-debugger": {
             "description": "Deep architectural debugging, stack trace analysis, memory leaks, and async race condition diagnostics.",
             "mode": "subagent",
-      "color": "#EC7063",
+            "color": "#EC7063",
             "model": "omniroute/combo-reason-architect",
             "permission": {
                 "edit": "allow",
@@ -862,7 +804,7 @@
         "fastapi": {
             "description": "FastAPI specialist for scaffolding routers, Pydantic v2 schemas, and dependency injection.",
             "mode": "subagent",
-      "color": "#45B39D",
+            "color": "#45B39D",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",
@@ -872,7 +814,7 @@
         "refactor": {
             "description": "Ponytail lazy senior dev code simplifier. Enforces YAGNI, standard library first, boilerplate deletion, and assert checks.",
             "mode": "subagent",
-      "color": "#A569BD",
+            "color": "#A569BD",
             "model": "omniroute/combo-code-heavy",
             "permission": {
                 "edit": "allow",

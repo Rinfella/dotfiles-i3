@@ -268,6 +268,11 @@ if [ -x "$HOME/.omniroute/omniroute-audit.sh" ]; then
 else
   echo "! OmniRoute audit script unavailable"
 fi
+if [ -x "$HOME/.omniroute/verify-model-config.sh" ]; then
+  check "$HOME/.omniroute/verify-model-config.sh"
+else
+  echo "! OmniRoute model config verifier unavailable"
+fi
 
 echo "=== Runtime services ==="
 for unit in omniroute easyeffects clipmenud yerd; do
